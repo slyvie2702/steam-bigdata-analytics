@@ -1,0 +1,28 @@
+# Raw & processed Big Data files (do not commit multi-GB datasets)
+data/raw/
+data/processed/
+data/output/
+*.csv
+*.parquet
+*.json
+!data/sample/*.csv
+!data/sample/*.json
+
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Spark / Hadoop / Docker volumes
+spark-warehouse/
+metastore_db/
+derby.log
+hadoop_data/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
