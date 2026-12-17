@@ -99,8 +99,9 @@ steam-bigdata-analytics/
 \`\`\`powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-# Cần Java 17: cài Temurin JDK 17 và đặt JAVA_HOME
+pip install -r requirements-pipeline.txt
+# (Nếu chỉ chạy Dashboard: pip install -r requirements.txt — tự tải serving DB từ GitHub Release)
+# Cần Java 17 cho PySpark: cài Temurin JDK 17 và đặt JAVA_HOME
 \`\`\`
 Tải dữ liệu Kaggle (đặt \`kaggle.json\` hoặc biến môi trường KAGGLE_USERNAME/KAGGLE_KEY):
 \`\`\`powershell

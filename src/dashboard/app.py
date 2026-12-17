@@ -4,10 +4,17 @@ Chạy:  streamlit run src/dashboard/app.py
 Dữ liệu: SQLite serving layer (data/serving/steam_serving.db) do export_serving.py tạo ra.
 Có thể đổi DB bằng biến môi trường STEAM_DB. Nếu chưa có DB đầy đủ, app tự dùng DB của bộ mẫu.
 """
+import gzip
 import json
 import math
 import os
 import sqlite3
+import urllib.request
+
+try:
+    import fcntl
+except ImportError:
+    fcntl = None
 
 import pandas as pd
 import plotly.express as px
@@ -34,13 +41,86 @@ div[data-testid="stMetric"] {{background: {LIGHT}; border-left: 5px solid {NAVY}
 
 
 # ----------------------------------------------------------------------------- dữ liệu
+DEFAULT_SERVING_DB_URL = (
+    "https://github.com/slyvie2702/steam-bigdata-analytics/releases/download/"
+    "v1.0-serving-data/steam_serving.db.gz"
+)
+MIN_VALID_DB_BYTES = 1_000_000
+CHUNK_SIZE = 1024 * 1024  # 1 MB
+
+
+def _download_and_extract_db(db_path: str, url: str) -> str:
+    parent = os.path.dirname(os.path.abspath(db_path))
+    os.makedirs(parent, exist_ok=True)
+    lock_path = db_path + ".lock"
+    gz_tmp = f"{db_path}.{os.getpid()}.gz.tmp"
+    db_tmp = f"{db_path}.{os.getpid()}.db.tmp"
+
+    with open(lock_path, "wb") as lock_fh:
+        if fcntl is not None:
+            fcntl.flock(lock_fh.fileno(), fcntl.LOCK_EX)
+        try:
+            # Re-check inside lock in case another worker already finished downloading
+            if os.path.exists(db_path) and os.path.getsize(db_path) > MIN_VALID_DB_BYTES:
+                return db_path
+
+            req = urllib.request.Request(url, headers={"User-Agent": "steam-bigdata-dashboard/1.0"})
+            with urllib.request.urlopen(req, timeout=300) as resp, open(gz_tmp, "wb") as out_gz:
+                while True:
+                    chunk = resp.read(CHUNK_SIZE)
+                    if not chunk:
+                        break
+                    out_gz.write(chunk)
+
+            with gzip.open(gz_tmp, "rb") as in_gz, open(db_tmp, "wb") as out_db:
+                while True:
+                    chunk = in_gz.read(CHUNK_SIZE)
+                    if not chunk:
+                        break
+                    out_db.write(chunk)
+
+            if os.path.getsize(db_tmp) <= MIN_VALID_DB_BYTES:
+                raise RuntimeError("Downloaded serving DB is unexpectedly small.")
+
+            os.replace(db_tmp, db_path)
+            return db_path
+        finally:
+            for tmp in (gz_tmp, db_tmp):
+                if os.path.exists(tmp):
+                    try:
+                        os.remove(tmp)
+                    except OSError:
+                        pass
+            if fcntl is not None:
+                fcntl.flock(lock_fh.fileno(), fcntl.LOCK_UN)
+
+
+def ensure_serving_db(db_path: str) -> str:
+    if os.path.exists(db_path) and os.path.getsize(db_path) > MIN_VALID_DB_BYTES:
+        return db_path
+    url = os.environ.get("SERVING_DB_URL", DEFAULT_SERVING_DB_URL)
+    with st.spinner("Đang tải & giải nén cơ sở dữ liệu Steam (~60 MB) cho lần khởi động đầu tiên..."):
+        return _download_and_extract_db(db_path, url)
+
+
 def find_db():
-    cands = [os.environ.get("STEAM_DB"), os.path.join(ROOT, "data/serving/steam_serving.db"),
-             os.path.join(ROOT, "data/sample_run/serving/steam_serving.db")]
-    for c in cands:
-        if c and os.path.exists(c):
-            return c
-    return None
+    env_db = os.environ.get("SERVING_DB_PATH") or os.environ.get("STEAM_DB")
+    if env_db:
+        return ensure_serving_db(env_db)
+
+    default_db = os.path.join(ROOT, "data/serving/steam_serving.db")
+    if os.path.exists(default_db) and os.path.getsize(default_db) > MIN_VALID_DB_BYTES:
+        return default_db
+
+    try:
+        return ensure_serving_db(default_db)
+    except Exception as exc:
+        sample_db = os.path.join(ROOT, "data/sample_run/serving/steam_serving.db")
+        if os.path.exists(sample_db):
+            st.warning(f"Không tải được DB đầy đủ ({exc}); đang dùng bộ dữ liệu mẫu cục bộ.")
+            return sample_db
+        st.error(f"Không thể tải serving DB từ GitHub Release: {exc}")
+        return None
 
 
 DB = find_db()
@@ -100,7 +180,7 @@ if DB is None:
 
 meta = dict(q("SELECT key, value FROM meta").values) if has_table("meta") else {}
 with st.sidebar:
-    st.markdown(f"### 📦 Serving layer\n`{os.path.relpath(DB, ROOT)}`")
+    st.markdown(f"### 📦 Serving layer\n`{os.path.relpath(DB, ROOT) if os.path.abspath(DB).startswith(os.path.abspath(ROOT)) else os.path.basename(DB)}`")
     if meta.get("sample_mode") == "True":
         st.warning("Đang dùng **bộ dữ liệu mẫu** (10k dòng). Chạy pipeline đầy đủ để có số liệu thật.")
     else:
