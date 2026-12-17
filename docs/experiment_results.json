@@ -1,0 +1,1101 @@
+{
+  "dataset": {
+    "raw_rows": {
+      "games": 50872,
+      "users": 14306064,
+      "recommendations": 41154794,
+      "games_metadata": 50872
+    },
+    "raw_bytes": {
+      "games.csv": 4863790,
+      "users.csv": 193068018,
+      "recommendations.csv": 2023223067,
+      "games_metadata.json": 17548605
+    },
+    "cleaned_rows": {
+      "recommendations_clean": 40978444,
+      "users_features": 13760373,
+      "games_enriched": 50872
+    }
+  },
+  "tags_enrichment": {
+    "before": {
+      "games": 50872,
+      "games_without_tags": 1244
+    },
+    "after": {
+      "games_without_tags": 388,
+      "distinct_tags": 470
+    },
+    "tags_source_counts": {
+      "kaggle": 49628,
+      "none": 388,
+      "steamspy": 856
+    },
+    "review_share_on_games_without_tags_before": 0.50765,
+    "review_share_on_games_without_tags_after": 0.0012,
+    "external_source": "SteamSpy API appdetails (community tags, sắp theo số phiếu giảm dần)",
+    "tags_file": "/workspace/steam-bigdata-analytics/data/external/steamspy_tags_missing.json"
+  },
+  "als": {
+    "active_filter": {
+      "rule": "game >= 10 review, sau đó user >= 5 review",
+      "full_rows": 40978444,
+      "full_users": 13760373,
+      "full_games": 37528,
+      "games_kept": 30927,
+      "active_rows": 22259816,
+      "active_users": 1902222,
+      "active_games": 30923,
+      "row_retention": 0.54321,
+      "matrix_density": 0.0003784240675815186
+    },
+    "split": {
+      "train_rows": 17806090,
+      "test_rows": 4453726,
+      "eval_users": 20000,
+      "eval_test_pairs": 57732,
+      "seed": 42
+    },
+    "experiments": [
+      {
+        "model": "Baseline_Popularity",
+        "HitRate@10": 0.11635,
+        "Precision@10": 0.0126,
+        "Recall@10": 0.05204,
+        "NDCG@10": 0.03218,
+        "catalog_coverage": 0.00074,
+        "eval_users": 20000
+      },
+      {
+        "model": "Baseline_Fallback_Tags",
+        "HitRate@10": 0.104,
+        "Precision@10": 0.01148,
+        "Recall@10": 0.04392,
+        "NDCG@10": 0.0288,
+        "catalog_coverage": 0.03282,
+        "eval_users": 20000
+      },
+      {
+        "model": "ALS_r10_reg0.1_a1",
+        "rank": 10,
+        "regParam": 0.1,
+        "alpha": 1.0,
+        "maxIter": 10,
+        "fit_seconds": 89.32,
+        "eval_seconds": 21.72,
+        "RMSE_implicit_score": 3.22901,
+        "RMSE_binary_pref": 0.93454,
+        "HitRate@10": 0.14195,
+        "Precision@10": 0.01576,
+        "Recall@10": 0.06289,
+        "NDCG@10": 0.03968,
+        "catalog_coverage": 0.00469,
+        "eval_users": 20000
+      },
+      {
+        "model": "ALS_r20_reg0.1_a10",
+        "rank": 20,
+        "regParam": 0.1,
+        "alpha": 10.0,
+        "maxIter": 10,
+        "fit_seconds": 217.16,
+        "eval_seconds": 21.73,
+        "RMSE_implicit_score": 3.06612,
+        "RMSE_binary_pref": 0.79911,
+        "HitRate@10": 0.1452,
+        "Precision@10": 0.01629,
+        "Recall@10": 0.06301,
+        "NDCG@10": 0.041,
+        "catalog_coverage": 0.01442,
+        "eval_users": 20000
+      },
+      {
+        "model": "ALS_r50_reg0.1_a10",
+        "rank": 50,
+        "regParam": 0.1,
+        "alpha": 10.0,
+        "maxIter": 10,
+        "fit_seconds": 650.7,
+        "eval_seconds": 22.06,
+        "RMSE_implicit_score": 3.09088,
+        "RMSE_binary_pref": 0.81754,
+        "HitRate@10": 0.1335,
+        "Precision@10": 0.01494,
+        "Recall@10": 0.05843,
+        "NDCG@10": 0.03831,
+        "catalog_coverage": 0.02564,
+        "eval_users": 20000
+      },
+      {
+        "model": "ALS_r20_reg0.05_a40",
+        "rank": 20,
+        "regParam": 0.05,
+        "alpha": 40.0,
+        "maxIter": 10,
+        "fit_seconds": 60.3,
+        "eval_seconds": 20.71,
+        "RMSE_implicit_score": 3.30559,
+        "RMSE_binary_pref": 1.0,
+        "HitRate@10": 0.003,
+        "Precision@10": 0.00031,
+        "Recall@10": 0.00094,
+        "NDCG@10": 0.00064,
+        "catalog_coverage": 0.00042,
+        "eval_users": 20000
+      }
+    ],
+    "best_config": {
+      "model": "ALS_r20_reg0.1_a10",
+      "rank": 20,
+      "regParam": 0.1,
+      "alpha": 10.0,
+      "maxIter": 10,
+      "fit_seconds": 217.16,
+      "eval_seconds": 21.73,
+      "RMSE_implicit_score": 3.06612,
+      "RMSE_binary_pref": 0.79911,
+      "HitRate@10": 0.1452,
+      "Precision@10": 0.01629,
+      "Recall@10": 0.06301,
+      "NDCG@10": 0.041,
+      "catalog_coverage": 0.01442,
+      "eval_users": 20000
+    },
+    "top_n": {
+      "target_active_users": 70000,
+      "als_rows_before_fill": 700000,
+      "users_needing_fill": 0,
+      "cold_start_users": 10000,
+      "total_rows": 748360,
+      "total_users": 74836,
+      "by_source": {
+        "Fallback_Tags": {
+          "rows": 48360,
+          "users": 4836
+        },
+        "ALS": {
+          "rows": 700000,
+          "users": 70000
+        }
+      },
+      "by_source_after_refresh": {
+        "Fallback_Tags": {
+          "rows": 48360,
+          "users": 4836
+        },
+        "ALS": {
+          "rows": 700000,
+          "users": 70000
+        }
+      }
+    },
+    "sanity_check": {
+      "examples": [
+        {
+          "user_id": 161172,
+          "num_reviews": 18,
+          "history_top_tags": [
+            "Action",
+            "Multiplayer",
+            "FPS",
+            "First-Person",
+            "Violent"
+          ],
+          "history_top8_by_hours": [
+            {
+              "title": "Halo: The Master Chief Collection",
+              "hours": 103.2,
+              "recommended": true,
+              "tags": [
+                "Great Soundtrack",
+                "FPS",
+                "Classic",
+                "Multiplayer"
+              ]
+            },
+            {
+              "title": "RimWorld",
+              "hours": 48.8,
+              "recommended": true,
+              "tags": [
+                "Colony Sim",
+                "Base-Building",
+                "Survival",
+                "Strategy"
+              ]
+            },
+            {
+              "title": "DARK SOULS™ III",
+              "hours": 48.6,
+              "recommended": false,
+              "tags": [
+                "Souls-like",
+                "Dark Fantasy",
+                "Difficult",
+                "RPG"
+              ]
+            },
+            {
+              "title": "Cruelty Squad",
+              "hours": 36.0,
+              "recommended": true,
+              "tags": [
+                "Capitalism",
+                "Surreal",
+                "Immersive Sim",
+                "FPS"
+              ]
+            },
+            {
+              "title": "Yakuza 0",
+              "hours": 27.0,
+              "recommended": true,
+              "tags": [
+                "Story Rich",
+                "Action",
+                "Beat 'em up",
+                "Great Soundtrack"
+              ]
+            },
+            {
+              "title": "Teardown",
+              "hours": 21.4,
+              "recommended": true,
+              "tags": [
+                "Destruction",
+                "Physics",
+                "Sandbox",
+                "Voxel"
+              ]
+            },
+            {
+              "title": "Intruder",
+              "hours": 20.0,
+              "recommended": true,
+              "tags": [
+                "Multiplayer",
+                "Tactical",
+                "Stealth",
+                "First-Person"
+              ]
+            },
+            {
+              "title": "Sven Co-op",
+              "hours": 17.0,
+              "recommended": true,
+              "tags": [
+                "FPS",
+                "Co-op",
+                "Online Co-Op",
+                "Shooter"
+              ]
+            }
+          ],
+          "top5_recommendations": [
+            {
+              "rank": 1,
+              "title": "BeamNG.drive",
+              "score": 1.0715,
+              "source": "ALS",
+              "tags": [
+                "Simulation",
+                "Driving",
+                "Physics",
+                "Realistic"
+              ]
+            },
+            {
+              "rank": 2,
+              "title": "Dead by Daylight",
+              "score": 0.9935,
+              "source": "ALS",
+              "tags": [
+                "Horror",
+                "Multiplayer",
+                "Survival Horror",
+                "Gore"
+              ]
+            },
+            {
+              "rank": 3,
+              "title": "Scrap Mechanic",
+              "score": 0.9713,
+              "source": "ALS",
+              "tags": [
+                "Building",
+                "Sandbox",
+                "Survival",
+                "Multiplayer"
+              ]
+            },
+            {
+              "rank": 4,
+              "title": "People Playground",
+              "score": 0.9403,
+              "source": "ALS",
+              "tags": [
+                "Sandbox",
+                "Gore",
+                "Physics",
+                "Violent"
+              ]
+            },
+            {
+              "rank": 5,
+              "title": "Team Fortress 2",
+              "score": 0.8613,
+              "source": "ALS",
+              "tags": [
+                "Free to Play",
+                "Hero Shooter",
+                "Multiplayer",
+                "FPS"
+              ]
+            }
+          ],
+          "recs_sharing_top_tag": "4/5"
+        },
+        {
+          "user_id": 7524402,
+          "num_reviews": 22,
+          "history_top_tags": [
+            "Multiplayer",
+            "Singleplayer",
+            "Free to Play",
+            "Simulation",
+            "Strategy"
+          ],
+          "history_top8_by_hours": [
+            {
+              "title": "Team Fortress 2",
+              "hours": 606.8,
+              "recommended": true,
+              "tags": [
+                "Free to Play",
+                "Hero Shooter",
+                "Multiplayer",
+                "FPS"
+              ]
+            },
+            {
+              "title": "Kerbal Space Program",
+              "hours": 461.1,
+              "recommended": true,
+              "tags": [
+                "Space",
+                "Simulation",
+                "Sandbox",
+                "Physics"
+              ]
+            },
+            {
+              "title": "Sid Meier’s Civilization® VI",
+              "hours": 284.3,
+              "recommended": true,
+              "tags": [
+                "Strategy",
+                "Turn-Based Strategy",
+                "Multiplayer",
+                "Historical"
+              ]
+            },
+            {
+              "title": "Garry's Mod",
+              "hours": 143.5,
+              "recommended": true,
+              "tags": [
+                "Sandbox",
+                "Moddable",
+                "Multiplayer",
+                "Physics"
+              ]
+            },
+            {
+              "title": "Undertale",
+              "hours": 123.9,
+              "recommended": true,
+              "tags": [
+                "Great Soundtrack",
+                "Story Rich",
+                "Choices Matter",
+                "Multiple Endings"
+              ]
+            },
+            {
+              "title": "Portal 2",
+              "hours": 101.5,
+              "recommended": true,
+              "tags": [
+                "Singleplayer",
+                "Platformer",
+                "Puzzle",
+                "First-Person"
+              ]
+            },
+            {
+              "title": "Game Dev Tycoon",
+              "hours": 64.3,
+              "recommended": true,
+              "tags": [
+                "Management",
+                "Simulation",
+                "Indie",
+                "Strategy"
+              ]
+            },
+            {
+              "title": "Getting Over It with Bennett Foddy",
+              "hours": 62.4,
+              "recommended": true,
+              "tags": [
+                "Psychological Horror",
+                "Difficult",
+                "Singleplayer",
+                "Physics"
+              ]
+            }
+          ],
+          "top5_recommendations": [
+            {
+              "rank": 1,
+              "title": "SCP: Secret Laboratory",
+              "score": 1.2646,
+              "source": "ALS",
+              "tags": [
+                "Free to Play",
+                "Horror",
+                "Multiplayer",
+                "First-Person"
+              ]
+            },
+            {
+              "rank": 2,
+              "title": "Terraria",
+              "score": 1.1866,
+              "source": "ALS",
+              "tags": [
+                "Open World Survival Craft",
+                "Sandbox",
+                "Survival",
+                "Multiplayer"
+              ]
+            },
+            {
+              "rank": 3,
+              "title": "Counter-Strike: Source",
+              "score": 1.0108,
+              "source": "ALS",
+              "tags": [
+                "Shooter",
+                "Action",
+                "FPS",
+                "Multiplayer"
+              ]
+            },
+            {
+              "rank": 4,
+              "title": "Soundpad",
+              "score": 0.963,
+              "source": "ALS",
+              "tags": [
+                "Utilities",
+                "Audio Production",
+                "Music",
+                "Software"
+              ]
+            },
+            {
+              "rank": 5,
+              "title": "Half-Life",
+              "score": 0.922,
+              "source": "ALS",
+              "tags": [
+                "FPS",
+                "Sci-fi",
+                "Multiplayer",
+                "1990's"
+              ]
+            }
+          ],
+          "recs_sharing_top_tag": "4/5"
+        },
+        {
+          "user_id": 12942992,
+          "num_reviews": 30,
+          "history_top_tags": [
+            "Action",
+            "Indie",
+            "Multiplayer",
+            "RPG",
+            "Simulation"
+          ],
+          "history_top8_by_hours": [
+            {
+              "title": "Apex Legends™",
+              "hours": 491.4,
+              "recommended": true,
+              "tags": [
+                "Free to Play",
+                "Multiplayer",
+                "Battle Royale",
+                "FPS"
+              ]
+            },
+            {
+              "title": "ELDEN RING",
+              "hours": 188.9,
+              "recommended": true,
+              "tags": [
+                "Souls-like",
+                "Open World",
+                "Dark Fantasy",
+                "RPG"
+              ]
+            },
+            {
+              "title": "Kiwi Clicker - Juiced Up",
+              "hours": 159.9,
+              "recommended": true,
+              "tags": [
+                "Casual",
+                "Indie",
+                "Clicker",
+                "Idler"
+              ]
+            },
+            {
+              "title": "Hades",
+              "hours": 155.6,
+              "recommended": true,
+              "tags": [
+                "Action Roguelike",
+                "Rogue-lite",
+                "Hack and Slash",
+                "Indie"
+              ]
+            },
+            {
+              "title": "Salt and Sanctuary",
+              "hours": 36.7,
+              "recommended": false,
+              "tags": [
+                "Souls-like",
+                "Metroidvania",
+                "Dark Fantasy",
+                "Difficult"
+              ]
+            },
+            {
+              "title": "Hellpoint",
+              "hours": 23.0,
+              "recommended": true,
+              "tags": [
+                "Souls-like",
+                "Sci-fi",
+                "Action",
+                "RPG"
+              ]
+            },
+            {
+              "title": "Watch_Dogs® 2",
+              "hours": 22.7,
+              "recommended": true,
+              "tags": [
+                "Open World",
+                "Hacking",
+                "Illuminati",
+                "Parkour"
+              ]
+            },
+            {
+              "title": "Terraria",
+              "hours": 19.8,
+              "recommended": true,
+              "tags": [
+                "Open World Survival Craft",
+                "Sandbox",
+                "Survival",
+                "Multiplayer"
+              ]
+            }
+          ],
+          "top5_recommendations": [
+            {
+              "rank": 1,
+              "title": "DARK SOULS™ III",
+              "score": 0.9315,
+              "source": "ALS",
+              "tags": [
+                "Souls-like",
+                "Dark Fantasy",
+                "Difficult",
+                "RPG"
+              ]
+            },
+            {
+              "rank": 2,
+              "title": "Wallpaper Engine",
+              "score": 0.9029,
+              "source": "ALS",
+              "tags": [
+                "Utilities",
+                "Anime",
+                "Software",
+                "Design & Illustration"
+              ]
+            },
+            {
+              "rank": 3,
+              "title": "Life is Strange - Episode 1",
+              "score": 0.853,
+              "source": "ALS",
+              "tags": [
+                "Story Rich",
+                "Choices Matter",
+                "Great Soundtrack",
+                "Female Protagonist"
+              ]
+            },
+            {
+              "rank": 4,
+              "title": "NieR:Automata™",
+              "score": 0.84,
+              "source": "ALS",
+              "tags": [
+                "Hack and Slash",
+                "RPG",
+                "Great Soundtrack",
+                "Story Rich"
+              ]
+            },
+            {
+              "rank": 5,
+              "title": "Monster Hunter: World",
+              "score": 0.8297,
+              "source": "ALS",
+              "tags": [
+                "Co-op",
+                "Multiplayer",
+                "Action",
+                "Open World"
+              ]
+            }
+          ],
+          "recs_sharing_top_tag": "3/5"
+        }
+      ],
+      "genre_consistency_2000_users": {
+        "recommended_items": 200,
+        "items_with_tags": 200,
+        "items_sharing_top5_profile_tag": 138,
+        "ratio": 0.69
+      }
+    }
+  },
+  "kmeans": {
+    "n_users": 13760373,
+    "sweep": [
+      {
+        "k": 2,
+        "silhouette": 0.43447,
+        "wssse": 39842786.77,
+        "iterations": 29,
+        "fit_seconds": 50.66,
+        "cluster_sizes_desc": [
+          9476939,
+          4283434
+        ],
+        "min_cluster_share": 0.31129,
+        "empty_or_degenerate": false
+      },
+      {
+        "k": 3,
+        "silhouette": 0.54408,
+        "wssse": 28427181.18,
+        "iterations": 25,
+        "fit_seconds": 42.11,
+        "cluster_sizes_desc": [
+          8475670,
+          3756887,
+          1527816
+        ],
+        "min_cluster_share": 0.11103,
+        "empty_or_degenerate": false
+      },
+      {
+        "k": 4,
+        "silhouette": 0.42374,
+        "wssse": 23295606.81,
+        "iterations": 30,
+        "fit_seconds": 48.97,
+        "cluster_sizes_desc": [
+          4841401,
+          4285027,
+          3175590,
+          1458355
+        ],
+        "min_cluster_share": 0.10598,
+        "empty_or_degenerate": false
+      },
+      {
+        "k": 5,
+        "silhouette": 0.43049,
+        "wssse": 19250929.86,
+        "iterations": 30,
+        "fit_seconds": 49.31,
+        "cluster_sizes_desc": [
+          4164825,
+          3211707,
+          3189650,
+          1845124,
+          1349067
+        ],
+        "min_cluster_share": 0.09804,
+        "empty_or_degenerate": false
+      },
+      {
+        "k": 6,
+        "silhouette": 0.41677,
+        "wssse": 17246359.93,
+        "iterations": 30,
+        "fit_seconds": 50.08,
+        "cluster_sizes_desc": [
+          3053995,
+          3033468,
+          2744199,
+          2650123,
+          1302297,
+          976291
+        ],
+        "min_cluster_share": 0.07095,
+        "empty_or_degenerate": false
+      },
+      {
+        "k": 7,
+        "silhouette": 0.40445,
+        "wssse": 16171779.22,
+        "iterations": 30,
+        "fit_seconds": 51.14,
+        "cluster_sizes_desc": [
+          2951837,
+          2642913,
+          2641844,
+          1876722,
+          1484538,
+          1261554,
+          900965
+        ],
+        "min_cluster_share": 0.06548,
+        "empty_or_degenerate": false
+      }
+    ],
+    "chosen_k": 3,
+    "personas": [
+      {
+        "cluster_id": 0,
+        "cluster_name": "Casual Player",
+        "cluster_name_vi": "Người chơi giải trí",
+        "n_users": 8475670,
+        "share": 0.61595,
+        "z_center": {
+          "log_total_hours": -0.301,
+          "log_num_games": -0.3229,
+          "log_num_reviews": -0.4795,
+          "positive_ratio": 0.4383
+        },
+        "mean_total_hours": 151.2187,
+        "median_total_hours": 61.6,
+        "mean_num_games": 69.9148,
+        "median_num_games": 38.0,
+        "mean_num_reviews": 1.302,
+        "median_num_reviews": 1.0,
+        "mean_positive_ratio": 0.9971,
+        "median_positive_ratio": 1.0
+      },
+      {
+        "cluster_id": 1,
+        "cluster_name": "Critical Gamer",
+        "cluster_name_vi": "Game thủ khó tính",
+        "n_users": 1527816,
+        "share": 0.11103,
+        "z_center": {
+          "log_total_hours": -0.5009,
+          "log_num_games": -0.077,
+          "log_num_reviews": -0.3815,
+          "positive_ratio": -2.5481
+        },
+        "mean_total_hours": 147.6544,
+        "median_total_hours": 47.4,
+        "mean_num_games": 94.3065,
+        "median_num_games": 52.0,
+        "mean_num_reviews": 1.4676,
+        "median_num_reviews": 1.0,
+        "mean_positive_ratio": 0.1262,
+        "median_positive_ratio": 0.0
+      },
+      {
+        "cluster_id": 2,
+        "cluster_name": "Active Reviewer",
+        "cluster_name_vi": "Người đánh giá tích cực",
+        "n_users": 3756887,
+        "share": 0.27302,
+        "z_center": {
+          "log_total_hours": 0.8828,
+          "log_num_games": 0.7597,
+          "log_num_reviews": 1.2368,
+          "positive_ratio": 0.0473
+        },
+        "mean_total_hours": 700.8442,
+        "median_total_hours": 502.1,
+        "mean_num_games": 239.9382,
+        "median_num_games": 139.0,
+        "mean_num_reviews": 7.3734,
+        "median_num_reviews": 4.0,
+        "mean_positive_ratio": 0.8831,
+        "median_positive_ratio": 1.0
+      }
+    ]
+  },
+  "benchmark_spark_vs_mongodb": {
+    "500.000": {
+      "rows": 500000,
+      "ingestion": {
+        "spark_write_parquet_s": 0.77,
+        "mongo_insert_s": 3.82,
+        "mongo_index_s": 1.83,
+        "rows": 500000,
+        "games_docs": 50872,
+        "mongo_avg_doc_bytes": 149,
+        "mongo_uncompressed_mb": 71.05,
+        "games_mongo_mb": 6.34,
+        "games_parquet_mb": 2.09
+      },
+      "storage_mb": {
+        "CSV thô (recs)": 25.15,
+        "Parquet Snappy (recs)": 6.81,
+        "MongoDB data (recs)": 19.32,
+        "MongoDB index (recs)": 12.44,
+        "MongoDB tổng (recs)": 31.75
+      },
+      "queries": {
+        "Q1": {
+          "label": "Q1 Point lookup (user 12499337, 8 review)",
+          "spark_ms": 141.32,
+          "mongo_ms": 0.46,
+          "spark_runs_ms": [
+            145.37,
+            125.99,
+            152.6
+          ],
+          "mongo_runs_ms": [
+            0.61,
+            0.4,
+            0.36
+          ],
+          "winner": "MongoDB",
+          "speedup": 307.22,
+          "result_rows": 8,
+          "results_match": true,
+          "mongo_plan": "IXSCAN"
+        },
+        "Q2": {
+          "label": "Q2 Lọc tag 'RPG' & positive ≥ 80",
+          "spark_ms": 165.12,
+          "mongo_ms": 11.33,
+          "spark_runs_ms": [
+            161.28,
+            172.15,
+            161.91
+          ],
+          "mongo_runs_ms": [
+            11.18,
+            12.74,
+            10.08
+          ],
+          "winner": "MongoDB",
+          "speedup": 14.57,
+          "result_rows": 5279,
+          "results_match": true
+        },
+        "Q3": {
+          "label": "Q3 Group by app_id (top 20)",
+          "spark_ms": 177.27,
+          "mongo_ms": 269.73,
+          "spark_runs_ms": [
+            179.48,
+            182.3,
+            170.04
+          ],
+          "mongo_runs_ms": [
+            258.0,
+            294.89,
+            256.31
+          ],
+          "winner": "Spark + Parquet",
+          "speedup": 1.52,
+          "result_rows": 20,
+          "results_match": true
+        },
+        "Q4": {
+          "label": "Q4 Join games + group by năm",
+          "spark_ms": 332.45,
+          "mongo_ms": 156.16,
+          "spark_runs_ms": [
+            346.26,
+            313.64,
+            337.46
+          ],
+          "mongo_runs_ms": [
+            155.12,
+            156.53,
+            156.85
+          ],
+          "winner": "MongoDB",
+          "speedup": 2.13,
+          "result_rows": 17,
+          "results_match": true
+        }
+      }
+    },
+    "2.000.000": {
+      "rows": 2000000,
+      "ingestion": {
+        "spark_write_parquet_s": 1.1,
+        "mongo_insert_s": 15.09,
+        "mongo_index_s": 5.38,
+        "rows": 2000000,
+        "games_docs": 50872,
+        "mongo_avg_doc_bytes": 149,
+        "mongo_uncompressed_mb": 284.19,
+        "games_mongo_mb": 14.09,
+        "games_parquet_mb": 2.09
+      },
+      "storage_mb": {
+        "CSV thô (recs)": 101.88,
+        "Parquet Snappy (recs)": 26.36,
+        "MongoDB data (recs)": 81.88,
+        "MongoDB index (recs)": 49.18,
+        "MongoDB tổng (recs)": 131.05
+      },
+      "queries": {
+        "Q1": {
+          "label": "Q1 Point lookup (user 5361677, 23 review)",
+          "spark_ms": 146.6,
+          "mongo_ms": 0.43,
+          "spark_runs_ms": [
+            142.24,
+            143.53,
+            154.02
+          ],
+          "mongo_runs_ms": [
+            0.57,
+            0.43,
+            0.31
+          ],
+          "winner": "MongoDB",
+          "speedup": 340.93,
+          "result_rows": 23,
+          "results_match": true,
+          "mongo_plan": "IXSCAN"
+        },
+        "Q2": {
+          "label": "Q2 Lọc tag 'RPG' & positive ≥ 80",
+          "spark_ms": 139.72,
+          "mongo_ms": 10.56,
+          "spark_runs_ms": [
+            139.39,
+            143.16,
+            136.62
+          ],
+          "mongo_runs_ms": [
+            10.58,
+            10.94,
+            10.15
+          ],
+          "winner": "MongoDB",
+          "speedup": 13.23,
+          "result_rows": 5279,
+          "results_match": true
+        },
+        "Q3": {
+          "label": "Q3 Group by app_id (top 20)",
+          "spark_ms": 173.11,
+          "mongo_ms": 1023.01,
+          "spark_runs_ms": [
+            164.55,
+            176.66,
+            178.11
+          ],
+          "mongo_runs_ms": [
+            1026.35,
+            1033.22,
+            1009.47
+          ],
+          "winner": "Spark + Parquet",
+          "speedup": 5.91,
+          "result_rows": 20,
+          "results_match": true
+        },
+        "Q4": {
+          "label": "Q4 Join games + group by năm",
+          "spark_ms": 296.65,
+          "mongo_ms": 591.81,
+          "spark_runs_ms": [
+            289.91,
+            322.53,
+            277.52
+          ],
+          "mongo_runs_ms": [
+            591.28,
+            593.1,
+            591.06
+          ],
+          "winner": "Spark + Parquet",
+          "speedup": 1.99,
+          "result_rows": 18,
+          "results_match": true
+        }
+      }
+    }
+  },
+  "serving": {
+    "db_size_mb": 162.62,
+    "tables": {
+      "games": 50872,
+      "game_tags": 600961,
+      "ms_kpi_summary": 1,
+      "ms_games_by_year": 27,
+      "ms_reviews_by_year": 13,
+      "ms_top_tags": 25,
+      "ms_top_tags_by_reviews": 25,
+      "ms_price_distribution": 7,
+      "ms_rating_distribution": 9,
+      "ms_hours_hist_raw": 51,
+      "ms_hours_hist_log1p": 28,
+      "ms_hours_quantiles": 1,
+      "ms_implicit_score_hist": 34,
+      "ms_recommendation_ratio": 2,
+      "ms_top_rated_games": 20,
+      "ms_most_reviewed_games": 20,
+      "ms_user_activity_dist": 7,
+      "ms_platform_support": 1,
+      "top_n": 748360,
+      "fallback_by_tag": 39618,
+      "user_clusters": 74836,
+      "user_history": 1704389,
+      "serving_users": 74836,
+      "cluster_top_games": 45,
+      "cluster_top_tags": 30,
+      "kmeans_sweep": 6,
+      "cluster_profile": 3,
+      "als_experiments": 6
+    }
+  },
+  "runtime_seconds": {
+    "preprocess": 239.66,
+    "als": 1679.98,
+    "kmeans": 379.61,
+    "serving": 41.83
+  }
+}

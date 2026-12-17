@@ -1,0 +1,231 @@
+{
+  "hardware": {
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "cores": 8,
+    "ram_gb": 15.6,
+    "os": "Linux-6.12.115+-x86_64-with-glibc2.41",
+    "python": "3.13.5"
+  },
+  "versions": {
+    "spark": "3.5.10",
+    "mongodb": "7.0.14",
+    "pymongo": "4.20.3"
+  },
+  "methodology": {
+    "summary": "Cùng một tập con dữ liệu thật (recommendations_clean + games_enriched) được nạp vào Parquet (Spark) và MongoDB; mỗi truy vấn chạy 1 lần warm-up rồi đo trung bình 3 lần, cả hai trên cùng máy, kết quả được đối chiếu cho khớp nhau.",
+    "spark": "Spark local[*] đọc Parquet Snappy mỗi lần truy vấn (spark.read.parquet ... collect()), không cache DataFrame.",
+    "mongodb": "mongod 7.0.14 (WiredTiger, snappy, cache 0.5 GB) — index: user_id, app_id trên recommendations; app_id, (tags, positive_ratio) multikey trên games.",
+    "excluded": "Không tính thời gian khởi động SparkSession / kết nối MongoDB.",
+    "runs": 3,
+    "tag_filter": "RPG"
+  },
+  "results": {
+    "2.000": {
+      "rows": 2000,
+      "ingestion": {
+        "spark_write_parquet_s": 0.39,
+        "mongo_insert_s": 1.46,
+        "mongo_index_s": 0.92,
+        "rows": 2000,
+        "games_docs": 10000,
+        "mongo_avg_doc_bytes": 149,
+        "mongo_uncompressed_mb": 0.28,
+        "games_mongo_mb": 1.31,
+        "games_parquet_mb": 0.42
+      },
+      "storage_mb": {
+        "CSV thô (recs)": 0.1,
+        "Parquet Snappy (recs)": 0.04,
+        "MongoDB data (recs)": 0.0,
+        "MongoDB index (recs)": 0.06,
+        "MongoDB tổng (recs)": 0.06
+      },
+      "queries": {
+        "Q1": {
+          "label": "Q1 Point lookup (user 12347602, 47 review)",
+          "spark_ms": 576.86,
+          "mongo_ms": 33.65,
+          "spark_runs_ms": [
+            468.99,
+            599.15,
+            662.44
+          ],
+          "mongo_runs_ms": [
+            32.3,
+            26.18,
+            42.46
+          ],
+          "winner": "MongoDB",
+          "speedup": 17.14,
+          "result_rows": 47,
+          "results_match": true,
+          "mongo_plan": "IXSCAN"
+        },
+        "Q2": {
+          "label": "Q2 Lọc tag 'RPG' & positive ≥ 80",
+          "spark_ms": 23149.6,
+          "mongo_ms": 724.04,
+          "spark_runs_ms": [
+            21523.49,
+            39240.75,
+            8684.57
+          ],
+          "mongo_runs_ms": [
+            723.45,
+            672.72,
+            775.96
+          ],
+          "winner": "MongoDB",
+          "speedup": 31.97,
+          "result_rows": 1116,
+          "results_match": true
+        },
+        "Q3": {
+          "label": "Q3 Group by app_id (top 20)",
+          "spark_ms": 23137.31,
+          "mongo_ms": 1.95,
+          "spark_runs_ms": [
+            68945.35,
+            220.86,
+            245.73
+          ],
+          "mongo_runs_ms": [
+            2.12,
+            2.0,
+            1.72
+          ],
+          "winner": "MongoDB",
+          "speedup": 11865.29,
+          "result_rows": 20,
+          "results_match": true
+        },
+        "Q4": {
+          "label": "Q4 Join games + group by năm",
+          "spark_ms": 304.5,
+          "mongo_ms": 10.02,
+          "spark_runs_ms": [
+            318.2,
+            283.1,
+            312.22
+          ],
+          "mongo_runs_ms": [
+            11.89,
+            9.13,
+            9.05
+          ],
+          "winner": "MongoDB",
+          "speedup": 30.39,
+          "result_rows": 19,
+          "results_match": true
+        }
+      }
+    },
+    "5.000": {
+      "rows": 5000,
+      "ingestion": {
+        "spark_write_parquet_s": 0.18,
+        "mongo_insert_s": 0.17,
+        "mongo_index_s": 0.15,
+        "rows": 5000,
+        "games_docs": 10000,
+        "mongo_avg_doc_bytes": 149,
+        "mongo_uncompressed_mb": 0.71,
+        "games_mongo_mb": 1.31,
+        "games_parquet_mb": 0.42
+      },
+      "storage_mb": {
+        "CSV thô (recs)": 0.26,
+        "Parquet Snappy (recs)": 0.08,
+        "MongoDB data (recs)": 0.0,
+        "MongoDB index (recs)": 0.09,
+        "MongoDB tổng (recs)": 0.09
+      },
+      "queries": {
+        "Q1": {
+          "label": "Q1 Point lookup (user 12985007, 121 review)",
+          "spark_ms": 83.2,
+          "mongo_ms": 0.65,
+          "spark_runs_ms": [
+            88.67,
+            82.54,
+            78.38
+          ],
+          "mongo_runs_ms": [
+            0.73,
+            0.66,
+            0.57
+          ],
+          "winner": "MongoDB",
+          "speedup": 128.0,
+          "result_rows": 121,
+          "results_match": true,
+          "mongo_plan": "IXSCAN"
+        },
+        "Q2": {
+          "label": "Q2 Lọc tag 'RPG' & positive ≥ 80",
+          "spark_ms": 95.72,
+          "mongo_ms": 2.69,
+          "spark_runs_ms": [
+            95.07,
+            100.12,
+            91.98
+          ],
+          "mongo_runs_ms": [
+            2.87,
+            2.68,
+            2.53
+          ],
+          "winner": "MongoDB",
+          "speedup": 35.58,
+          "result_rows": 1116,
+          "results_match": true
+        },
+        "Q3": {
+          "label": "Q3 Group by app_id (top 20)",
+          "spark_ms": 130.41,
+          "mongo_ms": 4.1,
+          "spark_runs_ms": [
+            137.1,
+            124.72,
+            129.4
+          ],
+          "mongo_runs_ms": [
+            4.2,
+            4.07,
+            4.03
+          ],
+          "winner": "MongoDB",
+          "speedup": 31.81,
+          "result_rows": 20,
+          "results_match": true
+        },
+        "Q4": {
+          "label": "Q4 Join games + group by năm",
+          "spark_ms": 252.22,
+          "mongo_ms": 25.06,
+          "spark_runs_ms": [
+            259.73,
+            242.95,
+            253.98
+          ],
+          "mongo_runs_ms": [
+            25.14,
+            25.15,
+            24.89
+          ],
+          "winner": "MongoDB",
+          "speedup": 10.06,
+          "result_rows": 23,
+          "results_match": true
+        }
+      }
+    }
+  },
+  "takeaways": [
+    "Q1 point lookup: MongoDB nhanh hơn 128.0× (MongoDB 0.65 ms nhờ B-tree index vs Spark 83.2 ms phải lập kế hoạch job + quét Parquet).",
+    "Q2 lọc tags (mảng bán cấu trúc): MongoDB nhanh hơn 35.58× (multikey index trên tags).",
+    "Q3 tổng hợp group-by toàn bộ: MongoDB nhanh hơn 31.81× (Spark 130.41 ms vs MongoDB 4.1 ms).",
+    "Q4 join + tổng hợp: MongoDB nhanh hơn 10.06× (Spark 252.22 ms vs MongoDB 25.06 ms).",
+    "Kiến trúc lai đề xuất: HDFS + Parquet + Spark cho xử lý batch/huấn luyện/OLAP trên toàn bộ dữ liệu; MongoDB (hoặc SQLite serving) cho tra cứu theo user/game độ trễ thấp và truy vấn tài liệu bán cấu trúc phục vụ ứng dụng."
+  ]
+}

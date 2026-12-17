@@ -1,0 +1,94 @@
+# Cụm Big Data cho đồ án Steam (T1 – Nguyễn Huy Thanh)
+# Hadoop HDFS (NameNode + DataNode, replication=1) + Apache Spark 3.5 (Master + Worker) + MongoDB 7 (benchmark NoSQL)
+# Chạy:   cd docker
+#         docker compose up -d --build
+# Web UI: HDFS http://localhost:9870 · Spark Master http://localhost:8080 · Spark Worker http://localhost:8081
+name: steam-bigdata
+
+services:
+  namenode:
+    image: bde2020/hadoop-namenode:2.0.0-hadoop3.2.1-java8
+    container_name: namenode
+    hostname: namenode
+    restart: unless-stopped
+    ports:
+      - "${HDFS_UI_PORT:-9870}:9870"   # HDFS Web UI
+      - "${HDFS_RPC_PORT:-9000}:9000"   # HDFS RPC (fs.defaultFS)
+    environment:
+      - CLUSTER_NAME=steam-bigdata
+    env_file:
+      - ./hadoop.env
+    volumes:
+      - hadoop_namenode:/hadoop/dfs/name
+      - ../data/raw:/data/raw:ro          # dữ liệu Kaggle để đẩy lên HDFS
+      - ../data/sample:/data/sample:ro    # bộ mẫu 10k dòng
+      - ./upload_to_hdfs.sh:/upload_to_hdfs.sh:ro
+
+  datanode:
+    image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
+    container_name: datanode
+    hostname: datanode
+    restart: unless-stopped
+    depends_on:
+      - namenode
+    ports:
+      - "${DATANODE_UI_PORT:-9864}:9864"   # DataNode Web UI
+    environment:
+      - SERVICE_PRECONDITION=namenode:9870
+    env_file:
+      - ./hadoop.env
+    volumes:
+      - hadoop_datanode:/hadoop/dfs/data
+
+  spark-master:
+    build: ./spark
+    image: steam-bigdata/spark:3.5.3
+    container_name: spark-master
+    hostname: spark-master
+    user: root
+    restart: unless-stopped
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master", "--host", "spark-master"]
+    ports:
+      - "${SPARK_MASTER_UI_PORT:-8080}:8080"   # Spark Master Web UI
+      - "${SPARK_MASTER_PORT:-7077}:7077"   # Spark Master RPC
+      - "${SPARK_APP_UI_PORT:-4040}:4040"   # Spark application UI (driver chạy trong spark-master)
+    environment:
+      - SPARK_NO_DAEMONIZE=true
+      - PYTHONIOENCODING=utf-8
+    volumes:
+      - ..:/opt/project              # mã nguồn + docs (metrics JSON được ghi ra đây)
+    working_dir: /opt/project
+
+  spark-worker:
+    image: steam-bigdata/spark:3.5.3
+    container_name: spark-worker
+    hostname: spark-worker
+    user: root
+    restart: unless-stopped
+    depends_on:
+      - spark-master
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker", "spark://spark-master:7077"]
+    ports:
+      - "${SPARK_WORKER_UI_PORT:-8081}:8081"   # Spark Worker Web UI
+    environment:
+      - SPARK_WORKER_CORES=${SPARK_WORKER_CORES:-4}
+      - SPARK_WORKER_MEMORY=${SPARK_WORKER_MEMORY:-6g}
+      - SPARK_NO_DAEMONIZE=true
+    volumes:
+      - ..:/opt/project
+
+  mongodb:
+    image: mongo:7
+    container_name: mongodb
+    hostname: mongodb
+    restart: unless-stopped
+    command: ["mongod", "--wiredTigerCacheSizeGB", "2"]
+    ports:
+      - "${MONGO_PORT:-27017}:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  hadoop_namenode:
+  hadoop_datanode:
+  mongo_data:

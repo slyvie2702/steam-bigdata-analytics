@@ -1,0 +1,19 @@
+{
+  "before": {
+    "games": 50872,
+    "games_without_tags": 1244
+  },
+  "after": {
+    "games_without_tags": 388,
+    "distinct_tags": 470
+  },
+  "tags_source_counts": {
+    "kaggle": 49628,
+    "none": 388,
+    "steamspy": 856
+  },
+  "review_share_on_games_without_tags_before": 0.50765,
+  "review_share_on_games_without_tags_after": 0.0012,
+  "external_source": "SteamSpy API appdetails (community tags, sắp theo số phiếu giảm dần)",
+  "tags_file": "/workspace/steam-bigdata-analytics/data/external/steamspy_tags_missing.json"
+}

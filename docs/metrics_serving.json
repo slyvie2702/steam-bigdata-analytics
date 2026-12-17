@@ -1,0 +1,43 @@
+{
+  "db_path": "/workspace/steam-bigdata-analytics/data/serving/steam_serving.db",
+  "db_size_mb": 162.62,
+  "tables": {
+    "games": 50872,
+    "game_tags": 600961,
+    "ms_kpi_summary": 1,
+    "ms_games_by_year": 27,
+    "ms_reviews_by_year": 13,
+    "ms_top_tags": 25,
+    "ms_top_tags_by_reviews": 25,
+    "ms_price_distribution": 7,
+    "ms_rating_distribution": 9,
+    "ms_hours_hist_raw": 51,
+    "ms_hours_hist_log1p": 28,
+    "ms_hours_quantiles": 1,
+    "ms_implicit_score_hist": 34,
+    "ms_recommendation_ratio": 2,
+    "ms_top_rated_games": 20,
+    "ms_most_reviewed_games": 20,
+    "ms_user_activity_dist": 7,
+    "ms_platform_support": 1,
+    "top_n": 748360,
+    "fallback_by_tag": 39618,
+    "user_clusters": 74836,
+    "user_history": 1704389,
+    "serving_users": 74836,
+    "cluster_top_games": 45,
+    "cluster_top_tags": 30,
+    "kmeans_sweep": 6,
+    "cluster_profile": 3,
+    "als_experiments": 6
+  },
+  "stage_seconds": {
+    "games": 4.27,
+    "market_stats": 1.85,
+    "recommendations": 2.18,
+    "users": 10.39,
+    "cluster_stats": 17.36,
+    "metrics_tables": 0.01
+  },
+  "total_seconds": 41.83
+}

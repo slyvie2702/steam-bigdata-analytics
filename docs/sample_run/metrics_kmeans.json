@@ -1,0 +1,213 @@
+{
+  "features": [
+    "log_total_hours",
+    "log_num_games",
+    "log_num_reviews",
+    "positive_ratio"
+  ],
+  "scaler": "StandardScaler(withMean=True, withStd=True)",
+  "transform": "log1p cho total_hours, num_games, num_reviews; positive_ratio giữ nguyên (0..1)",
+  "spark_version": "3.5.10",
+  "n_users": 956,
+  "scaler_mean": {
+    "log_total_hours": 6.39589,
+    "log_num_games": 5.00152,
+    "log_num_reviews": 2.25354,
+    "positive_ratio": 0.86315
+  },
+  "scaler_std": {
+    "log_total_hours": 1.00324,
+    "log_num_games": 1.01366,
+    "log_num_reviews": 0.5163,
+    "positive_ratio": 0.17962
+  },
+  "sweep": [
+    {
+      "k": 2,
+      "silhouette": 0.4494,
+      "wssse": 2800.08,
+      "iterations": 15,
+      "fit_seconds": 1.64,
+      "cluster_sizes_desc": [
+        663,
+        293
+      ],
+      "min_cluster_share": 0.30649,
+      "empty_or_degenerate": false
+    },
+    {
+      "k": 3,
+      "silhouette": 0.46043,
+      "wssse": 2244.1,
+      "iterations": 14,
+      "fit_seconds": 0.75,
+      "cluster_sizes_desc": [
+        575,
+        210,
+        171
+      ],
+      "min_cluster_share": 0.17887,
+      "empty_or_degenerate": false
+    },
+    {
+      "k": 4,
+      "silhouette": 0.39106,
+      "wssse": 1870.84,
+      "iterations": 30,
+      "fit_seconds": 1.14,
+      "cluster_sizes_desc": [
+        404,
+        218,
+        173,
+        161
+      ],
+      "min_cluster_share": 0.16841,
+      "empty_or_degenerate": false
+    },
+    {
+      "k": 5,
+      "silhouette": 0.39223,
+      "wssse": 1609.68,
+      "iterations": 30,
+      "fit_seconds": 1.04,
+      "cluster_sizes_desc": [
+        344,
+        163,
+        157,
+        146,
+        146
+      ],
+      "min_cluster_share": 0.15272,
+      "empty_or_degenerate": false
+    },
+    {
+      "k": 6,
+      "silhouette": 0.33728,
+      "wssse": 1558.86,
+      "iterations": 14,
+      "fit_seconds": 0.62,
+      "cluster_sizes_desc": [
+        281,
+        218,
+        143,
+        133,
+        92,
+        89
+      ],
+      "min_cluster_share": 0.0931,
+      "empty_or_degenerate": false
+    },
+    {
+      "k": 7,
+      "silhouette": 0.33471,
+      "wssse": 1366.67,
+      "iterations": 24,
+      "fit_seconds": 0.8,
+      "cluster_sizes_desc": [
+        229,
+        176,
+        133,
+        126,
+        124,
+        120,
+        48
+      ],
+      "min_cluster_share": 0.05021,
+      "empty_or_degenerate": false
+    }
+  ],
+  "chosen_k": 3,
+  "selection_rule": "Silhouette cao nhất với k >= 3 và không có cụm < 0.5% số user. Silhouette cao nhất toàn cục: k=3 (0.46043).",
+  "personas": [
+    {
+      "cluster_id": 0,
+      "cluster_name": "Active Reviewer",
+      "cluster_name_vi": "Người đánh giá tích cực",
+      "n_users": 210,
+      "share": 0.21967,
+      "z_center": {
+        "log_total_hours": 0.9517,
+        "log_num_games": 0.7284,
+        "log_num_reviews": 1.39,
+        "positive_ratio": 0.0247
+      },
+      "mean_total_hours": 1835.9881,
+      "median_total_hours": 1681.0,
+      "mean_num_games": 527.3238,
+      "median_num_games": 270.0,
+      "mean_num_reviews": 22.2333,
+      "median_num_reviews": 17.0,
+      "mean_positive_ratio": 0.8676,
+      "median_positive_ratio": 0.8889
+    },
+    {
+      "cluster_id": 1,
+      "cluster_name": "Critical Gamer",
+      "cluster_name_vi": "Game thủ khó tính",
+      "n_users": 171,
+      "share": 0.17887,
+      "z_center": {
+        "log_total_hours": -0.13,
+        "log_num_games": 0.1469,
+        "log_num_reviews": -0.2086,
+        "positive_ratio": -1.6923
+      },
+      "mean_total_hours": 744.9678,
+      "median_total_hours": 618.2,
+      "mean_num_games": 252.0292,
+      "median_num_games": 165.0,
+      "mean_num_reviews": 8.0585,
+      "median_num_reviews": 7.0,
+      "mean_positive_ratio": 0.5592,
+      "median_positive_ratio": 0.6
+    },
+    {
+      "cluster_id": 2,
+      "cluster_name": "Casual Player",
+      "cluster_name_vi": "Người chơi giải trí",
+      "n_users": 575,
+      "share": 0.60146,
+      "z_center": {
+        "log_total_hours": -0.3089,
+        "log_num_games": -0.3097,
+        "log_num_reviews": -0.4456,
+        "positive_ratio": 0.4943
+      },
+      "mean_total_hours": 621.8118,
+      "median_total_hours": 505.4,
+      "mean_num_games": 174.2122,
+      "median_num_games": 101.0,
+      "mean_num_reviews": 6.8243,
+      "median_num_reviews": 6.0,
+      "mean_positive_ratio": 0.9519,
+      "median_positive_ratio": 1.0
+    }
+  ],
+  "chosen_model": {
+    "k": 3,
+    "silhouette": 0.46043,
+    "wssse": 2244.1,
+    "iterations": 14,
+    "fit_seconds": 0.75,
+    "cluster_sizes_desc": [
+      575,
+      210,
+      171
+    ],
+    "min_cluster_share": 0.17887,
+    "empty_or_degenerate": false
+  },
+  "user_clusters_rows": 956,
+  "stage_seconds": {
+    "1_features": 4.76,
+    "2_kmeans_k2": 2.02,
+    "2_kmeans_k3": 0.96,
+    "2_kmeans_k4": 1.33,
+    "2_kmeans_k5": 1.21,
+    "2_kmeans_k6": 0.79,
+    "2_kmeans_k7": 0.98,
+    "3_profile_and_name_clusters": 0.5,
+    "4_write_user_clusters": 1.29
+  },
+  "total_seconds": 15.81
+}

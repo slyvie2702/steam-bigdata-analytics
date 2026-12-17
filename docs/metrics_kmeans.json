@@ -1,0 +1,213 @@
+{
+  "features": [
+    "log_total_hours",
+    "log_num_games",
+    "log_num_reviews",
+    "positive_ratio"
+  ],
+  "scaler": "StandardScaler(withMean=True, withStd=True)",
+  "transform": "log1p cho total_hours, num_games, num_reviews; positive_ratio giữ nguyên (0..1)",
+  "spark_version": "3.5.10",
+  "n_users": 13760373,
+  "scaler_mean": {
+    "log_total_hours": 4.5904,
+    "log_num_games": 4.02308,
+    "log_num_reviews": 1.09349,
+    "positive_ratio": 0.86929
+  },
+  "scaler_std": {
+    "log_total_hours": 1.72481,
+    "log_num_games": 1.2551,
+    "log_num_reviews": 0.59829,
+    "positive_ratio": 0.29164
+  },
+  "sweep": [
+    {
+      "k": 2,
+      "silhouette": 0.43447,
+      "wssse": 39842786.77,
+      "iterations": 29,
+      "fit_seconds": 50.66,
+      "cluster_sizes_desc": [
+        9476939,
+        4283434
+      ],
+      "min_cluster_share": 0.31129,
+      "empty_or_degenerate": false
+    },
+    {
+      "k": 3,
+      "silhouette": 0.54408,
+      "wssse": 28427181.18,
+      "iterations": 25,
+      "fit_seconds": 42.11,
+      "cluster_sizes_desc": [
+        8475670,
+        3756887,
+        1527816
+      ],
+      "min_cluster_share": 0.11103,
+      "empty_or_degenerate": false
+    },
+    {
+      "k": 4,
+      "silhouette": 0.42374,
+      "wssse": 23295606.81,
+      "iterations": 30,
+      "fit_seconds": 48.97,
+      "cluster_sizes_desc": [
+        4841401,
+        4285027,
+        3175590,
+        1458355
+      ],
+      "min_cluster_share": 0.10598,
+      "empty_or_degenerate": false
+    },
+    {
+      "k": 5,
+      "silhouette": 0.43049,
+      "wssse": 19250929.86,
+      "iterations": 30,
+      "fit_seconds": 49.31,
+      "cluster_sizes_desc": [
+        4164825,
+        3211707,
+        3189650,
+        1845124,
+        1349067
+      ],
+      "min_cluster_share": 0.09804,
+      "empty_or_degenerate": false
+    },
+    {
+      "k": 6,
+      "silhouette": 0.41677,
+      "wssse": 17246359.93,
+      "iterations": 30,
+      "fit_seconds": 50.08,
+      "cluster_sizes_desc": [
+        3053995,
+        3033468,
+        2744199,
+        2650123,
+        1302297,
+        976291
+      ],
+      "min_cluster_share": 0.07095,
+      "empty_or_degenerate": false
+    },
+    {
+      "k": 7,
+      "silhouette": 0.40445,
+      "wssse": 16171779.22,
+      "iterations": 30,
+      "fit_seconds": 51.14,
+      "cluster_sizes_desc": [
+        2951837,
+        2642913,
+        2641844,
+        1876722,
+        1484538,
+        1261554,
+        900965
+      ],
+      "min_cluster_share": 0.06548,
+      "empty_or_degenerate": false
+    }
+  ],
+  "chosen_k": 3,
+  "selection_rule": "Silhouette cao nhất với k >= 3 và không có cụm < 0.5% số user. Silhouette cao nhất toàn cục: k=3 (0.54408).",
+  "personas": [
+    {
+      "cluster_id": 0,
+      "cluster_name": "Casual Player",
+      "cluster_name_vi": "Người chơi giải trí",
+      "n_users": 8475670,
+      "share": 0.61595,
+      "z_center": {
+        "log_total_hours": -0.301,
+        "log_num_games": -0.3229,
+        "log_num_reviews": -0.4795,
+        "positive_ratio": 0.4383
+      },
+      "mean_total_hours": 151.2187,
+      "median_total_hours": 61.6,
+      "mean_num_games": 69.9148,
+      "median_num_games": 38.0,
+      "mean_num_reviews": 1.302,
+      "median_num_reviews": 1.0,
+      "mean_positive_ratio": 0.9971,
+      "median_positive_ratio": 1.0
+    },
+    {
+      "cluster_id": 1,
+      "cluster_name": "Critical Gamer",
+      "cluster_name_vi": "Game thủ khó tính",
+      "n_users": 1527816,
+      "share": 0.11103,
+      "z_center": {
+        "log_total_hours": -0.5009,
+        "log_num_games": -0.077,
+        "log_num_reviews": -0.3815,
+        "positive_ratio": -2.5481
+      },
+      "mean_total_hours": 147.6544,
+      "median_total_hours": 47.4,
+      "mean_num_games": 94.3065,
+      "median_num_games": 52.0,
+      "mean_num_reviews": 1.4676,
+      "median_num_reviews": 1.0,
+      "mean_positive_ratio": 0.1262,
+      "median_positive_ratio": 0.0
+    },
+    {
+      "cluster_id": 2,
+      "cluster_name": "Active Reviewer",
+      "cluster_name_vi": "Người đánh giá tích cực",
+      "n_users": 3756887,
+      "share": 0.27302,
+      "z_center": {
+        "log_total_hours": 0.8828,
+        "log_num_games": 0.7597,
+        "log_num_reviews": 1.2368,
+        "positive_ratio": 0.0473
+      },
+      "mean_total_hours": 700.8442,
+      "median_total_hours": 502.1,
+      "mean_num_games": 239.9382,
+      "median_num_games": 139.0,
+      "mean_num_reviews": 7.3734,
+      "median_num_reviews": 4.0,
+      "mean_positive_ratio": 0.8831,
+      "median_positive_ratio": 1.0
+    }
+  ],
+  "chosen_model": {
+    "k": 3,
+    "silhouette": 0.54408,
+    "wssse": 28427181.18,
+    "iterations": 25,
+    "fit_seconds": 42.11,
+    "cluster_sizes_desc": [
+      8475670,
+      3756887,
+      1527816
+    ],
+    "min_cluster_share": 0.11103,
+    "empty_or_degenerate": false
+  },
+  "user_clusters_rows": 13760373,
+  "stage_seconds": {
+    "1_features": 14.43,
+    "2_kmeans_k2": 56.88,
+    "2_kmeans_k3": 50.55,
+    "2_kmeans_k4": 58.03,
+    "2_kmeans_k5": 59.45,
+    "2_kmeans_k6": 61.31,
+    "2_kmeans_k7": 62.69,
+    "3_profile_and_name_clusters": 8.24,
+    "4_write_user_clusters": 5.89
+  },
+  "total_seconds": 379.61
+}

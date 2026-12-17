@@ -1,0 +1,1126 @@
+{
+  "params": {
+    "input_base": "/workspace/steam-bigdata-analytics/data/processed",
+    "output_base": "/workspace/steam-bigdata-analytics/data/output",
+    "docs_dir": "/workspace/steam-bigdata-analytics/docs",
+    "driver_memory": "9g",
+    "shuffle_partitions": 64,
+    "sample": false,
+    "min_user_reviews": 5,
+    "min_game_reviews": 10,
+    "test_ratio": 0.2,
+    "eval_users": 20000,
+    "grid": "10:0.1:1,20:0.1:10,50:0.1:10,20:0.05:40",
+    "max_iter": 10,
+    "topn_active_users": 50000,
+    "topn_random_users": 20000,
+    "cold_users": 10000,
+    "candidates": 200,
+    "seed": 42
+  },
+  "spark_version": "3.5.10",
+  "active_filter": {
+    "rule": "game >= 10 review, sau đó user >= 5 review",
+    "full_rows": 40978444,
+    "full_users": 13760373,
+    "full_games": 37528,
+    "games_kept": 30927,
+    "active_rows": 22259816,
+    "active_users": 1902222,
+    "active_games": 30923,
+    "row_retention": 0.54321,
+    "matrix_density": 0.0003784240675815186
+  },
+  "split": {
+    "train_rows": 17806090,
+    "test_rows": 4453726,
+    "eval_users": 20000,
+    "eval_test_pairs": 57732,
+    "seed": 42
+  },
+  "fallback": {
+    "global_recommended_ratio": 0.85896,
+    "bayes_prior_m": 50.0,
+    "pop_score": "bayes_rec * log1p(n_reviews_clean), bayes_rec=(pos + m*C)/(n + m)",
+    "tags_in_fallback_table": 441
+  },
+  "experiments": [
+    {
+      "model": "Baseline_Popularity",
+      "HitRate@10": 0.11635,
+      "Precision@10": 0.0126,
+      "Recall@10": 0.05204,
+      "NDCG@10": 0.03218,
+      "catalog_coverage": 0.00074,
+      "eval_users": 20000
+    },
+    {
+      "model": "Baseline_Fallback_Tags",
+      "HitRate@10": 0.104,
+      "Precision@10": 0.01148,
+      "Recall@10": 0.04392,
+      "NDCG@10": 0.0288,
+      "catalog_coverage": 0.03282,
+      "eval_users": 20000
+    },
+    {
+      "model": "ALS_r10_reg0.1_a1",
+      "rank": 10,
+      "regParam": 0.1,
+      "alpha": 1.0,
+      "maxIter": 10,
+      "fit_seconds": 89.32,
+      "eval_seconds": 21.72,
+      "RMSE_implicit_score": 3.22901,
+      "RMSE_binary_pref": 0.93454,
+      "HitRate@10": 0.14195,
+      "Precision@10": 0.01576,
+      "Recall@10": 0.06289,
+      "NDCG@10": 0.03968,
+      "catalog_coverage": 0.00469,
+      "eval_users": 20000
+    },
+    {
+      "model": "ALS_r20_reg0.1_a10",
+      "rank": 20,
+      "regParam": 0.1,
+      "alpha": 10.0,
+      "maxIter": 10,
+      "fit_seconds": 217.16,
+      "eval_seconds": 21.73,
+      "RMSE_implicit_score": 3.06612,
+      "RMSE_binary_pref": 0.79911,
+      "HitRate@10": 0.1452,
+      "Precision@10": 0.01629,
+      "Recall@10": 0.06301,
+      "NDCG@10": 0.041,
+      "catalog_coverage": 0.01442,
+      "eval_users": 20000
+    },
+    {
+      "model": "ALS_r50_reg0.1_a10",
+      "rank": 50,
+      "regParam": 0.1,
+      "alpha": 10.0,
+      "maxIter": 10,
+      "fit_seconds": 650.7,
+      "eval_seconds": 22.06,
+      "RMSE_implicit_score": 3.09088,
+      "RMSE_binary_pref": 0.81754,
+      "HitRate@10": 0.1335,
+      "Precision@10": 0.01494,
+      "Recall@10": 0.05843,
+      "NDCG@10": 0.03831,
+      "catalog_coverage": 0.02564,
+      "eval_users": 20000
+    },
+    {
+      "model": "ALS_r20_reg0.05_a40",
+      "rank": 20,
+      "regParam": 0.05,
+      "alpha": 40.0,
+      "maxIter": 10,
+      "fit_seconds": 60.3,
+      "eval_seconds": 20.71,
+      "RMSE_implicit_score": 3.30559,
+      "RMSE_binary_pref": 1.0,
+      "HitRate@10": 0.003,
+      "Precision@10": 0.00031,
+      "Recall@10": 0.00094,
+      "NDCG@10": 0.00064,
+      "catalog_coverage": 0.00042,
+      "eval_users": 20000
+    }
+  ],
+  "best_config": {
+    "model": "ALS_r20_reg0.1_a10",
+    "rank": 20,
+    "regParam": 0.1,
+    "alpha": 10.0,
+    "maxIter": 10,
+    "fit_seconds": 217.16,
+    "eval_seconds": 21.73,
+    "RMSE_implicit_score": 3.06612,
+    "RMSE_binary_pref": 0.79911,
+    "HitRate@10": 0.1452,
+    "Precision@10": 0.01629,
+    "Recall@10": 0.06301,
+    "NDCG@10": 0.041,
+    "catalog_coverage": 0.01442,
+    "eval_users": 20000
+  },
+  "selection_criterion": "NDCG@10 cao nhất trên eval users (RMSE chỉ tham khảo vì mô hình implicit dự đoán mức ưa thích 0..1, không phải implicit_score)",
+  "final_model": {
+    "rank": 20,
+    "regParam": 0.1,
+    "alpha": 10.0,
+    "maxIter": 10,
+    "trained_on_rows": 22259816,
+    "user_factors": 1902222,
+    "item_factors": 30923,
+    "path": "/workspace/steam-bigdata-analytics/data/output/als_model"
+  },
+  "top_n": {
+    "target_active_users": 70000,
+    "als_rows_before_fill": 700000,
+    "users_needing_fill": 0,
+    "cold_start_users": 10000,
+    "total_rows": 748360,
+    "total_users": 74836,
+    "by_source": {
+      "Fallback_Tags": {
+        "rows": 48360,
+        "users": 4836
+      },
+      "ALS": {
+        "rows": 700000,
+        "users": 70000
+      }
+    },
+    "by_source_after_refresh": {
+      "Fallback_Tags": {
+        "rows": 48360,
+        "users": 4836
+      },
+      "ALS": {
+        "rows": 700000,
+        "users": 70000
+      }
+    }
+  },
+  "sanity_check": {
+    "examples": [
+      {
+        "user_id": 161172,
+        "num_reviews": 18,
+        "history_top_tags": [
+          "Action",
+          "Multiplayer",
+          "FPS",
+          "First-Person",
+          "Violent"
+        ],
+        "history_top8_by_hours": [
+          {
+            "title": "Halo: The Master Chief Collection",
+            "hours": 103.2,
+            "recommended": true,
+            "tags": [
+              "Great Soundtrack",
+              "FPS",
+              "Classic",
+              "Multiplayer"
+            ]
+          },
+          {
+            "title": "RimWorld",
+            "hours": 48.8,
+            "recommended": true,
+            "tags": [
+              "Colony Sim",
+              "Base-Building",
+              "Survival",
+              "Strategy"
+            ]
+          },
+          {
+            "title": "DARK SOULS™ III",
+            "hours": 48.6,
+            "recommended": false,
+            "tags": [
+              "Souls-like",
+              "Dark Fantasy",
+              "Difficult",
+              "RPG"
+            ]
+          },
+          {
+            "title": "Cruelty Squad",
+            "hours": 36.0,
+            "recommended": true,
+            "tags": [
+              "Capitalism",
+              "Surreal",
+              "Immersive Sim",
+              "FPS"
+            ]
+          },
+          {
+            "title": "Yakuza 0",
+            "hours": 27.0,
+            "recommended": true,
+            "tags": [
+              "Story Rich",
+              "Action",
+              "Beat 'em up",
+              "Great Soundtrack"
+            ]
+          },
+          {
+            "title": "Teardown",
+            "hours": 21.4,
+            "recommended": true,
+            "tags": [
+              "Destruction",
+              "Physics",
+              "Sandbox",
+              "Voxel"
+            ]
+          },
+          {
+            "title": "Intruder",
+            "hours": 20.0,
+            "recommended": true,
+            "tags": [
+              "Multiplayer",
+              "Tactical",
+              "Stealth",
+              "First-Person"
+            ]
+          },
+          {
+            "title": "Sven Co-op",
+            "hours": 17.0,
+            "recommended": true,
+            "tags": [
+              "FPS",
+              "Co-op",
+              "Online Co-Op",
+              "Shooter"
+            ]
+          }
+        ],
+        "top5_recommendations": [
+          {
+            "rank": 1,
+            "title": "BeamNG.drive",
+            "score": 1.0715,
+            "source": "ALS",
+            "tags": [
+              "Simulation",
+              "Driving",
+              "Physics",
+              "Realistic"
+            ]
+          },
+          {
+            "rank": 2,
+            "title": "Dead by Daylight",
+            "score": 0.9935,
+            "source": "ALS",
+            "tags": [
+              "Horror",
+              "Multiplayer",
+              "Survival Horror",
+              "Gore"
+            ]
+          },
+          {
+            "rank": 3,
+            "title": "Scrap Mechanic",
+            "score": 0.9713,
+            "source": "ALS",
+            "tags": [
+              "Building",
+              "Sandbox",
+              "Survival",
+              "Multiplayer"
+            ]
+          },
+          {
+            "rank": 4,
+            "title": "People Playground",
+            "score": 0.9403,
+            "source": "ALS",
+            "tags": [
+              "Sandbox",
+              "Gore",
+              "Physics",
+              "Violent"
+            ]
+          },
+          {
+            "rank": 5,
+            "title": "Team Fortress 2",
+            "score": 0.8613,
+            "source": "ALS",
+            "tags": [
+              "Free to Play",
+              "Hero Shooter",
+              "Multiplayer",
+              "FPS"
+            ]
+          }
+        ],
+        "recs_sharing_top_tag": "4/5"
+      },
+      {
+        "user_id": 7524402,
+        "num_reviews": 22,
+        "history_top_tags": [
+          "Multiplayer",
+          "Singleplayer",
+          "Free to Play",
+          "Simulation",
+          "Strategy"
+        ],
+        "history_top8_by_hours": [
+          {
+            "title": "Team Fortress 2",
+            "hours": 606.8,
+            "recommended": true,
+            "tags": [
+              "Free to Play",
+              "Hero Shooter",
+              "Multiplayer",
+              "FPS"
+            ]
+          },
+          {
+            "title": "Kerbal Space Program",
+            "hours": 461.1,
+            "recommended": true,
+            "tags": [
+              "Space",
+              "Simulation",
+              "Sandbox",
+              "Physics"
+            ]
+          },
+          {
+            "title": "Sid Meier’s Civilization® VI",
+            "hours": 284.3,
+            "recommended": true,
+            "tags": [
+              "Strategy",
+              "Turn-Based Strategy",
+              "Multiplayer",
+              "Historical"
+            ]
+          },
+          {
+            "title": "Garry's Mod",
+            "hours": 143.5,
+            "recommended": true,
+            "tags": [
+              "Sandbox",
+              "Moddable",
+              "Multiplayer",
+              "Physics"
+            ]
+          },
+          {
+            "title": "Undertale",
+            "hours": 123.9,
+            "recommended": true,
+            "tags": [
+              "Great Soundtrack",
+              "Story Rich",
+              "Choices Matter",
+              "Multiple Endings"
+            ]
+          },
+          {
+            "title": "Portal 2",
+            "hours": 101.5,
+            "recommended": true,
+            "tags": [
+              "Singleplayer",
+              "Platformer",
+              "Puzzle",
+              "First-Person"
+            ]
+          },
+          {
+            "title": "Game Dev Tycoon",
+            "hours": 64.3,
+            "recommended": true,
+            "tags": [
+              "Management",
+              "Simulation",
+              "Indie",
+              "Strategy"
+            ]
+          },
+          {
+            "title": "Getting Over It with Bennett Foddy",
+            "hours": 62.4,
+            "recommended": true,
+            "tags": [
+              "Psychological Horror",
+              "Difficult",
+              "Singleplayer",
+              "Physics"
+            ]
+          }
+        ],
+        "top5_recommendations": [
+          {
+            "rank": 1,
+            "title": "SCP: Secret Laboratory",
+            "score": 1.2646,
+            "source": "ALS",
+            "tags": [
+              "Free to Play",
+              "Horror",
+              "Multiplayer",
+              "First-Person"
+            ]
+          },
+          {
+            "rank": 2,
+            "title": "Terraria",
+            "score": 1.1866,
+            "source": "ALS",
+            "tags": [
+              "Open World Survival Craft",
+              "Sandbox",
+              "Survival",
+              "Multiplayer"
+            ]
+          },
+          {
+            "rank": 3,
+            "title": "Counter-Strike: Source",
+            "score": 1.0108,
+            "source": "ALS",
+            "tags": [
+              "Shooter",
+              "Action",
+              "FPS",
+              "Multiplayer"
+            ]
+          },
+          {
+            "rank": 4,
+            "title": "Soundpad",
+            "score": 0.963,
+            "source": "ALS",
+            "tags": [
+              "Utilities",
+              "Audio Production",
+              "Music",
+              "Software"
+            ]
+          },
+          {
+            "rank": 5,
+            "title": "Half-Life",
+            "score": 0.922,
+            "source": "ALS",
+            "tags": [
+              "FPS",
+              "Sci-fi",
+              "Multiplayer",
+              "1990's"
+            ]
+          }
+        ],
+        "recs_sharing_top_tag": "4/5"
+      },
+      {
+        "user_id": 12942992,
+        "num_reviews": 30,
+        "history_top_tags": [
+          "Action",
+          "Indie",
+          "Multiplayer",
+          "RPG",
+          "Simulation"
+        ],
+        "history_top8_by_hours": [
+          {
+            "title": "Apex Legends™",
+            "hours": 491.4,
+            "recommended": true,
+            "tags": [
+              "Free to Play",
+              "Multiplayer",
+              "Battle Royale",
+              "FPS"
+            ]
+          },
+          {
+            "title": "ELDEN RING",
+            "hours": 188.9,
+            "recommended": true,
+            "tags": [
+              "Souls-like",
+              "Open World",
+              "Dark Fantasy",
+              "RPG"
+            ]
+          },
+          {
+            "title": "Kiwi Clicker - Juiced Up",
+            "hours": 159.9,
+            "recommended": true,
+            "tags": [
+              "Casual",
+              "Indie",
+              "Clicker",
+              "Idler"
+            ]
+          },
+          {
+            "title": "Hades",
+            "hours": 155.6,
+            "recommended": true,
+            "tags": [
+              "Action Roguelike",
+              "Rogue-lite",
+              "Hack and Slash",
+              "Indie"
+            ]
+          },
+          {
+            "title": "Salt and Sanctuary",
+            "hours": 36.7,
+            "recommended": false,
+            "tags": [
+              "Souls-like",
+              "Metroidvania",
+              "Dark Fantasy",
+              "Difficult"
+            ]
+          },
+          {
+            "title": "Hellpoint",
+            "hours": 23.0,
+            "recommended": true,
+            "tags": [
+              "Souls-like",
+              "Sci-fi",
+              "Action",
+              "RPG"
+            ]
+          },
+          {
+            "title": "Watch_Dogs® 2",
+            "hours": 22.7,
+            "recommended": true,
+            "tags": [
+              "Open World",
+              "Hacking",
+              "Illuminati",
+              "Parkour"
+            ]
+          },
+          {
+            "title": "Terraria",
+            "hours": 19.8,
+            "recommended": true,
+            "tags": [
+              "Open World Survival Craft",
+              "Sandbox",
+              "Survival",
+              "Multiplayer"
+            ]
+          }
+        ],
+        "top5_recommendations": [
+          {
+            "rank": 1,
+            "title": "DARK SOULS™ III",
+            "score": 0.9315,
+            "source": "ALS",
+            "tags": [
+              "Souls-like",
+              "Dark Fantasy",
+              "Difficult",
+              "RPG"
+            ]
+          },
+          {
+            "rank": 2,
+            "title": "Wallpaper Engine",
+            "score": 0.9029,
+            "source": "ALS",
+            "tags": [
+              "Utilities",
+              "Anime",
+              "Software",
+              "Design & Illustration"
+            ]
+          },
+          {
+            "rank": 3,
+            "title": "Life is Strange - Episode 1",
+            "score": 0.853,
+            "source": "ALS",
+            "tags": [
+              "Story Rich",
+              "Choices Matter",
+              "Great Soundtrack",
+              "Female Protagonist"
+            ]
+          },
+          {
+            "rank": 4,
+            "title": "NieR:Automata™",
+            "score": 0.84,
+            "source": "ALS",
+            "tags": [
+              "Hack and Slash",
+              "RPG",
+              "Great Soundtrack",
+              "Story Rich"
+            ]
+          },
+          {
+            "rank": 5,
+            "title": "Monster Hunter: World",
+            "score": 0.8297,
+            "source": "ALS",
+            "tags": [
+              "Co-op",
+              "Multiplayer",
+              "Action",
+              "Open World"
+            ]
+          }
+        ],
+        "recs_sharing_top_tag": "3/5"
+      }
+    ],
+    "genre_consistency_2000_users": {
+      "recommended_items": 200,
+      "items_with_tags": 200,
+      "items_sharing_top5_profile_tag": 138,
+      "ratio": 0.69
+    }
+  },
+  "stage_seconds": {
+    "1_load_and_active_filter": 22.21,
+    "2_split": 6.6,
+    "3_fallback_tables": 2.19,
+    "4_baselines": 11.35,
+    "5_0_ALS_r10_reg0.1_a1": 114.7,
+    "5_1_ALS_r20_reg0.1_a10": 243.12,
+    "5_2_ALS_r50_reg0.1_a10": 681.69,
+    "5_3_ALS_r20_reg0.05_a40": 85.07,
+    "6_final_fit_all_active": 438.71,
+    "7_generate_topn": 57.7,
+    "8_sanity_check": 14.29
+  },
+  "total_seconds": 1679.98,
+  "refresh_after_tag_enrichment": {
+    "reason": "games_metadata.json thiếu tags ở 1.244 game (≈50,8% review); đã bổ sung từ SteamSpy",
+    "tags_in_fallback_table": 467,
+    "top_n": {
+      "total_rows": 748360,
+      "total_users": 74836,
+      "by_source": {
+        "Fallback_Tags": {
+          "rows": 48360,
+          "users": 4836
+        },
+        "ALS": {
+          "rows": 700000,
+          "users": 70000
+        }
+      }
+    },
+    "baseline_fallback_tags_before": {
+      "model": "Baseline_Fallback_Tags",
+      "HitRate@10": 0.0623,
+      "Precision@10": 0.00676,
+      "Recall@10": 0.02492,
+      "NDCG@10": 0.01732,
+      "catalog_coverage": 0.04139,
+      "eval_users": 20000
+    },
+    "baseline_fallback_tags_after": {
+      "model": "Baseline_Fallback_Tags",
+      "HitRate@10": 0.104,
+      "Precision@10": 0.01148,
+      "Recall@10": 0.04392,
+      "NDCG@10": 0.0288,
+      "catalog_coverage": 0.03282,
+      "eval_users": 20000
+    },
+    "sanity_check_before": {
+      "examples": [
+        {
+          "user_id": 161172,
+          "num_reviews": 18,
+          "history_top_tags": [
+            "Action",
+            "Multiplayer",
+            "FPS",
+            "Violent",
+            "Free to Play"
+          ],
+          "history_top8_by_hours": [
+            {
+              "title": "Halo: The Master Chief Collection",
+              "hours": 103.2,
+              "recommended": true,
+              "tags": []
+            },
+            {
+              "title": "RimWorld",
+              "hours": 48.8,
+              "recommended": true,
+              "tags": []
+            },
+            {
+              "title": "DARK SOULS™ III",
+              "hours": 48.6,
+              "recommended": false,
+              "tags": []
+            },
+            {
+              "title": "Cruelty Squad",
+              "hours": 36.0,
+              "recommended": true,
+              "tags": []
+            },
+            {
+              "title": "Yakuza 0",
+              "hours": 27.0,
+              "recommended": true,
+              "tags": [
+                "Story Rich",
+                "Action",
+                "Beat 'em up",
+                "Great Soundtrack"
+              ]
+            },
+            {
+              "title": "Teardown",
+              "hours": 21.4,
+              "recommended": true,
+              "tags": []
+            },
+            {
+              "title": "Intruder",
+              "hours": 20.0,
+              "recommended": true,
+              "tags": [
+                "Multiplayer",
+                "Tactical",
+                "Stealth",
+                "First-Person"
+              ]
+            },
+            {
+              "title": "Sven Co-op",
+              "hours": 17.0,
+              "recommended": true,
+              "tags": [
+                "FPS",
+                "Co-op",
+                "Online Co-Op",
+                "Shooter"
+              ]
+            }
+          ],
+          "top5_recommendations": [
+            {
+              "rank": 1,
+              "title": "BeamNG.drive",
+              "score": 1.0715,
+              "source": "ALS",
+              "tags": []
+            },
+            {
+              "rank": 2,
+              "title": "Dead by Daylight",
+              "score": 0.9935,
+              "source": "ALS",
+              "tags": []
+            },
+            {
+              "rank": 3,
+              "title": "Scrap Mechanic",
+              "score": 0.9713,
+              "source": "ALS",
+              "tags": []
+            },
+            {
+              "rank": 4,
+              "title": "People Playground",
+              "score": 0.9403,
+              "source": "ALS",
+              "tags": []
+            },
+            {
+              "rank": 5,
+              "title": "Team Fortress 2",
+              "score": 0.8613,
+              "source": "ALS",
+              "tags": []
+            }
+          ],
+          "recs_sharing_top_tag": "0/5"
+        },
+        {
+          "user_id": 7524402,
+          "num_reviews": 22,
+          "history_top_tags": [
+            "Singleplayer",
+            "Indie",
+            "Action",
+            "Free to Play",
+            "Simulation"
+          ],
+          "history_top8_by_hours": [
+            {
+              "title": "Team Fortress 2",
+              "hours": 606.8,
+              "recommended": true,
+              "tags": []
+            },
+            {
+              "title": "Kerbal Space Program",
+              "hours": 461.1,
+              "recommended": true,
+              "tags": []
+            },
+            {
+              "title": "Sid Meier’s Civilization® VI",
+              "hours": 284.3,
+              "recommended": true,
+              "tags": []
+            },
+            {
+              "title": "Garry's Mod",
+              "hours": 143.5,
+              "recommended": true,
+              "tags": []
+            },
+            {
+              "title": "Undertale",
+              "hours": 123.9,
+              "recommended": true,
+              "tags": []
+            },
+            {
+              "title": "Portal 2",
+              "hours": 101.5,
+              "recommended": true,
+              "tags": []
+            },
+            {
+              "title": "Game Dev Tycoon",
+              "hours": 64.3,
+              "recommended": true,
+              "tags": [
+                "Management",
+                "Simulation",
+                "Indie",
+                "Strategy"
+              ]
+            },
+            {
+              "title": "Getting Over It with Bennett Foddy",
+              "hours": 62.4,
+              "recommended": true,
+              "tags": [
+                "Psychological Horror",
+                "Difficult",
+                "Singleplayer",
+                "Physics"
+              ]
+            }
+          ],
+          "top5_recommendations": [
+            {
+              "rank": 1,
+              "title": "SCP: Secret Laboratory",
+              "score": 1.2646,
+              "source": "ALS",
+              "tags": [
+                "Free to Play",
+                "Horror",
+                "Multiplayer",
+                "First-Person"
+              ]
+            },
+            {
+              "rank": 2,
+              "title": "Terraria",
+              "score": 1.1866,
+              "source": "ALS",
+              "tags": []
+            },
+            {
+              "rank": 3,
+              "title": "Counter-Strike: Source",
+              "score": 1.0108,
+              "source": "ALS",
+              "tags": [
+                "Shooter",
+                "Action",
+                "FPS",
+                "Multiplayer"
+              ]
+            },
+            {
+              "rank": 4,
+              "title": "Soundpad",
+              "score": 0.963,
+              "source": "ALS",
+              "tags": [
+                "Utilities",
+                "Audio Production",
+                "Music",
+                "Software"
+              ]
+            },
+            {
+              "rank": 5,
+              "title": "Half-Life",
+              "score": 0.922,
+              "source": "ALS",
+              "tags": [
+                "FPS",
+                "Sci-fi",
+                "Multiplayer",
+                "1990's"
+              ]
+            }
+          ],
+          "recs_sharing_top_tag": "2/5"
+        },
+        {
+          "user_id": 12942992,
+          "num_reviews": 30,
+          "history_top_tags": [
+            "Action",
+            "Indie",
+            "Simulation",
+            "RPG",
+            "Multiplayer"
+          ],
+          "history_top8_by_hours": [
+            {
+              "title": "Apex Legends™",
+              "hours": 491.4,
+              "recommended": true,
+              "tags": []
+            },
+            {
+              "title": "ELDEN RING",
+              "hours": 188.9,
+              "recommended": true,
+              "tags": []
+            },
+            {
+              "title": "Kiwi Clicker - Juiced Up",
+              "hours": 159.9,
+              "recommended": true,
+              "tags": [
+                "Casual",
+                "Indie",
+                "Clicker",
+                "Idler"
+              ]
+            },
+            {
+              "title": "Hades",
+              "hours": 155.6,
+              "recommended": true,
+              "tags": []
+            },
+            {
+              "title": "Salt and Sanctuary",
+              "hours": 36.7,
+              "recommended": false,
+              "tags": [
+                "Souls-like",
+                "Metroidvania",
+                "Dark Fantasy",
+                "Difficult"
+              ]
+            },
+            {
+              "title": "Hellpoint",
+              "hours": 23.0,
+              "recommended": true,
+              "tags": [
+                "Souls-like",
+                "Sci-fi",
+                "Action",
+                "RPG"
+              ]
+            },
+            {
+              "title": "Watch_Dogs® 2",
+              "hours": 22.7,
+              "recommended": true,
+              "tags": [
+                "Open World",
+                "Hacking",
+                "Illuminati",
+                "Parkour"
+              ]
+            },
+            {
+              "title": "Terraria",
+              "hours": 19.8,
+              "recommended": true,
+              "tags": []
+            }
+          ],
+          "top5_recommendations": [
+            {
+              "rank": 1,
+              "title": "DARK SOULS™ III",
+              "score": 0.9315,
+              "source": "ALS",
+              "tags": []
+            },
+            {
+              "rank": 2,
+              "title": "Wallpaper Engine",
+              "score": 0.9029,
+              "source": "ALS",
+              "tags": []
+            },
+            {
+              "rank": 3,
+              "title": "Life is Strange - Episode 1",
+              "score": 0.853,
+              "source": "ALS",
+              "tags": [
+                "Story Rich",
+                "Choices Matter",
+                "Great Soundtrack",
+                "Female Protagonist"
+              ]
+            },
+            {
+              "rank": 4,
+              "title": "NieR:Automata™",
+              "score": 0.84,
+              "source": "ALS",
+              "tags": []
+            },
+            {
+              "rank": 5,
+              "title": "Monster Hunter: World",
+              "score": 0.8297,
+              "source": "ALS",
+              "tags": []
+            }
+          ],
+          "recs_sharing_top_tag": "0/5"
+        }
+      ],
+      "genre_consistency_2000_users": {
+        "recommended_items": 3165,
+        "items_sharing_top5_profile_tag": 1988,
+        "ratio": 0.6281
+      }
+    },
+    "stage_seconds": {
+      "1_rebuild_fallback_tables": 4.42,
+      "2_refresh_fallback_recommendations": 16.52,
+      "3_reevaluate_tags_baseline": 63.53,
+      "4_sanity_check_with_tags": 51.34
+    },
+    "total_seconds": 140.13
+  }
+}

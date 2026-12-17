@@ -1,0 +1,40 @@
+{
+  "db": "/workspace/steam-bigdata-analytics/data/sample_run/serving/steam_serving.db",
+  "table_counts": {
+    "als_experiments": 4,
+    "cluster_profile": 3,
+    "cluster_top_games": 45,
+    "cluster_top_tags": 30,
+    "fallback_by_tag": 16815,
+    "game_tags": 129167,
+    "games": 10000,
+    "kmeans_sweep": 6,
+    "meta": 5,
+    "ms_games_by_year": 27,
+    "ms_hours_hist_log1p": 28,
+    "ms_hours_hist_raw": 50,
+    "ms_hours_quantiles": 1,
+    "ms_implicit_score_hist": 34,
+    "ms_kpi_summary": 1,
+    "ms_most_reviewed_games": 20,
+    "ms_platform_support": 1,
+    "ms_price_distribution": 7,
+    "ms_rating_distribution": 9,
+    "ms_recommendation_ratio": 2,
+    "ms_reviews_by_year": 13,
+    "ms_top_rated_games": 20,
+    "ms_top_tags": 25,
+    "ms_top_tags_by_reviews": 25,
+    "ms_user_activity_dist": 5,
+    "serving_users": 506,
+    "top_n": 5060,
+    "user_clusters": 506,
+    "user_history": 6346
+  },
+  "top_n_by_source": {
+    "ALS": 5000,
+    "Fallback_Tags": 60
+  },
+  "failures": [],
+  "passed": true
+}

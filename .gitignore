@@ -1,12 +1,21 @@
-# Raw & processed Big Data files (do not commit multi-GB datasets)
+# Dữ liệu lớn & sinh ra khi chạy (KHÔNG commit — dữ liệu Kaggle đầy đủ ~2,1 GB)
 data/raw/
 data/processed/
 data/output/
+data/serving/
+data/benchmark/
+data/mongo_data/
+data/sample_run/
+logs/
 *.csv
 *.parquet
 *.json
+*.db
+*.db.tmp
 !data/sample/*.csv
 !data/sample/*.json
+!docs/*.json
+!docs/sample_run/*.json
 
 # Python / Jupyter
 __pycache__/
@@ -20,9 +29,14 @@ spark-warehouse/
 metastore_db/
 derby.log
 hadoop_data/
+_checkpoints/
 
 # IDE & OS
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
+data/docker_serving/
+data/external/*.tmp
+docker/.env.boxtest
+!data/external/*.json

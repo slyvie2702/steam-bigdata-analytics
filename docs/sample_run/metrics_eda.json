@@ -1,0 +1,1765 @@
+{
+  "tables": {
+    "kpi_summary": [
+      {
+        "total_games": 10000,
+        "games_with_reviews": 1727,
+        "total_users": 956,
+        "total_reviews": 9971,
+        "recommended_ratio": 0.85237,
+        "total_hours": 870489.0,
+        "avg_hours_per_review": 87.302,
+        "distinct_tags": 465
+      }
+    ],
+    "games_by_year": [
+      {
+        "release_year": 1997,
+        "n_games": 1,
+        "avg_price": 0.0,
+        "avg_positive_ratio": 85.0,
+        "total_user_reviews": 2329
+      },
+      {
+        "release_year": 1998,
+        "n_games": 1,
+        "avg_price": 9.99,
+        "avg_positive_ratio": 96.0,
+        "total_user_reviews": 72475
+      },
+      {
+        "release_year": 1999,
+        "n_games": 2,
+        "avg_price": 4.99,
+        "avg_positive_ratio": 90.0,
+        "total_user_reviews": 19203
+      },
+      {
+        "release_year": 2000,
+        "n_games": 2,
+        "avg_price": 7.49,
+        "avg_positive_ratio": 88.5,
+        "total_user_reviews": 139513
+      },
+      {
+        "release_year": 2001,
+        "n_games": 1,
+        "avg_price": 4.99,
+        "avg_positive_ratio": 91.0,
+        "total_user_reviews": 10522
+      },
+      {
+        "release_year": 2002,
+        "n_games": 1,
+        "avg_price": 4.94,
+        "avg_positive_ratio": 90.0,
+        "total_user_reviews": 6784
+      },
+      {
+        "release_year": 2003,
+        "n_games": 1,
+        "avg_price": 4.99,
+        "avg_positive_ratio": 87.0,
+        "total_user_reviews": 3489
+      },
+      {
+        "release_year": 2004,
+        "n_games": 4,
+        "avg_price": 8.74,
+        "avg_positive_ratio": 86.25,
+        "total_user_reviews": 138100
+      },
+      {
+        "release_year": 2005,
+        "n_games": 1,
+        "avg_price": 0.0,
+        "avg_positive_ratio": 88.0,
+        "total_user_reviews": 8616
+      },
+      {
+        "release_year": 2006,
+        "n_games": 15,
+        "avg_price": 6.758,
+        "avg_positive_ratio": 85.2,
+        "total_user_reviews": 883036
+      },
+      {
+        "release_year": 2007,
+        "n_games": 27,
+        "avg_price": 7.362,
+        "avg_positive_ratio": 89.111,
+        "total_user_reviews": 1431451
+      },
+      {
+        "release_year": 2008,
+        "n_games": 42,
+        "avg_price": 10.194,
+        "avg_positive_ratio": 79.476,
+        "total_user_reviews": 344769
+      },
+      {
+        "release_year": 2009,
+        "n_games": 93,
+        "avg_price": 10.792,
+        "avg_positive_ratio": 80.656,
+        "total_user_reviews": 1217839
+      },
+      {
+        "release_year": 2010,
+        "n_games": 75,
+        "avg_price": 10.648,
+        "avg_positive_ratio": 81.36,
+        "total_user_reviews": 872759
+      },
+      {
+        "release_year": 2011,
+        "n_games": 100,
+        "avg_price": 10.357,
+        "avg_positive_ratio": 79.99,
+        "total_user_reviews": 1927482
+      },
+      {
+        "release_year": 2012,
+        "n_games": 151,
+        "avg_price": 10.451,
+        "avg_positive_ratio": 79.914,
+        "total_user_reviews": 9597999
+      },
+      {
+        "release_year": 2013,
+        "n_games": 201,
+        "avg_price": 10.536,
+        "avg_positive_ratio": 78.02,
+        "total_user_reviews": 5939581
+      },
+      {
+        "release_year": 2014,
+        "n_games": 421,
+        "avg_price": 9.762,
+        "avg_positive_ratio": 75.667,
+        "total_user_reviews": 2988627
+      },
+      {
+        "release_year": 2015,
+        "n_games": 610,
+        "avg_price": 8.78,
+        "avg_positive_ratio": 76.464,
+        "total_user_reviews": 6664664
+      },
+      {
+        "release_year": 2016,
+        "n_games": 850,
+        "avg_price": 8.812,
+        "avg_positive_ratio": 75.584,
+        "total_user_reviews": 6268074
+      },
+      {
+        "release_year": 2017,
+        "n_games": 983,
+        "avg_price": 9.128,
+        "avg_positive_ratio": 74.443,
+        "total_user_reviews": 8569862
+      },
+      {
+        "release_year": 2018,
+        "n_games": 1060,
+        "avg_price": 8.821,
+        "avg_positive_ratio": 75.432,
+        "total_user_reviews": 7459425
+      },
+      {
+        "release_year": 2019,
+        "n_games": 989,
+        "avg_price": 9.803,
+        "avg_positive_ratio": 78.452,
+        "total_user_reviews": 5513712
+      },
+      {
+        "release_year": 2020,
+        "n_games": 1162,
+        "avg_price": 9.75,
+        "avg_positive_ratio": 79.552,
+        "total_user_reviews": 7616828
+      },
+      {
+        "release_year": 2021,
+        "n_games": 1302,
+        "avg_price": 9.471,
+        "avg_positive_ratio": 80.922,
+        "total_user_reviews": 5375878
+      },
+      {
+        "release_year": 2022,
+        "n_games": 1366,
+        "avg_price": 11.521,
+        "avg_positive_ratio": 79.964,
+        "total_user_reviews": 4842639
+      },
+      {
+        "release_year": 2023,
+        "n_games": 539,
+        "avg_price": 10.836,
+        "avg_positive_ratio": 81.781,
+        "total_user_reviews": 1213761
+      }
+    ],
+    "reviews_by_year": [
+      {
+        "year": 2010,
+        "n_reviews": 1,
+        "n_users": 1,
+        "recommended_ratio": 1.0,
+        "avg_hours": 810.2
+      },
+      {
+        "year": 2011,
+        "n_reviews": 10,
+        "n_users": 7,
+        "recommended_ratio": 1.0,
+        "avg_hours": 86.05
+      },
+      {
+        "year": 2012,
+        "n_reviews": 21,
+        "n_users": 12,
+        "recommended_ratio": 0.85714,
+        "avg_hours": 101.243
+      },
+      {
+        "year": 2013,
+        "n_reviews": 70,
+        "n_users": 37,
+        "recommended_ratio": 0.91429,
+        "avg_hours": 95.144
+      },
+      {
+        "year": 2014,
+        "n_reviews": 258,
+        "n_users": 116,
+        "recommended_ratio": 0.89147,
+        "avg_hours": 76.835
+      },
+      {
+        "year": 2015,
+        "n_reviews": 397,
+        "n_users": 164,
+        "recommended_ratio": 0.83123,
+        "avg_hours": 96.197
+      },
+      {
+        "year": 2016,
+        "n_reviews": 601,
+        "n_users": 251,
+        "recommended_ratio": 0.84692,
+        "avg_hours": 97.43
+      },
+      {
+        "year": 2017,
+        "n_reviews": 748,
+        "n_users": 303,
+        "recommended_ratio": 0.8262,
+        "avg_hours": 106.858
+      },
+      {
+        "year": 2018,
+        "n_reviews": 787,
+        "n_users": 350,
+        "recommended_ratio": 0.80559,
+        "avg_hours": 85.456
+      },
+      {
+        "year": 2019,
+        "n_reviews": 1029,
+        "n_users": 463,
+        "recommended_ratio": 0.87561,
+        "avg_hours": 112.42
+      },
+      {
+        "year": 2020,
+        "n_reviews": 1835,
+        "n_users": 619,
+        "recommended_ratio": 0.87139,
+        "avg_hours": 91.639
+      },
+      {
+        "year": 2021,
+        "n_reviews": 2138,
+        "n_users": 635,
+        "recommended_ratio": 0.85828,
+        "avg_hours": 75.623
+      },
+      {
+        "year": 2022,
+        "n_reviews": 2076,
+        "n_users": 604,
+        "recommended_ratio": 0.84297,
+        "avg_hours": 72.621
+      }
+    ],
+    "top_tags": [
+      {
+        "tag": "Indie",
+        "n_games": 5409,
+        "avg_positive_ratio": 78.716,
+        "avg_price": 7.426,
+        "n_reviews": 3713,
+        "avg_hours": 65.384
+      },
+      {
+        "tag": "Singleplayer",
+        "n_games": 5127,
+        "avg_positive_ratio": 81.371,
+        "avg_price": 11.607,
+        "n_reviews": 8120,
+        "avg_hours": 77.421
+      },
+      {
+        "tag": "Action",
+        "n_games": 4715,
+        "avg_positive_ratio": 78.011,
+        "avg_price": 10.654,
+        "n_reviews": 7972,
+        "avg_hours": 88.925
+      },
+      {
+        "tag": "Adventure",
+        "n_games": 4355,
+        "avg_positive_ratio": 78.657,
+        "avg_price": 10.545,
+        "n_reviews": 6211,
+        "avg_hours": 72.677
+      },
+      {
+        "tag": "Casual",
+        "n_games": 3412,
+        "avg_positive_ratio": 79.457,
+        "avg_price": 6.56,
+        "n_reviews": 1919,
+        "avg_hours": 62.751
+      },
+      {
+        "tag": "Simulation",
+        "n_games": 2522,
+        "avg_positive_ratio": 74.885,
+        "avg_price": 11.728,
+        "n_reviews": 2637,
+        "avg_hours": 120.465
+      },
+      {
+        "tag": "Strategy",
+        "n_games": 2317,
+        "avg_positive_ratio": 76.987,
+        "avg_price": 10.415,
+        "n_reviews": 2651,
+        "avg_hours": 116.612
+      },
+      {
+        "tag": "2D",
+        "n_games": 2296,
+        "avg_positive_ratio": 84.246,
+        "avg_price": 7.933,
+        "n_reviews": 1747,
+        "avg_hours": 58.864
+      },
+      {
+        "tag": "RPG",
+        "n_games": 2217,
+        "avg_positive_ratio": 77.628,
+        "avg_price": 11.456,
+        "n_reviews": 3163,
+        "avg_hours": 94.213
+      },
+      {
+        "tag": "Atmospheric",
+        "n_games": 2157,
+        "avg_positive_ratio": 81.734,
+        "avg_price": 12.163,
+        "n_reviews": 4945,
+        "avg_hours": 72.986
+      },
+      {
+        "tag": "Multiplayer",
+        "n_games": 2026,
+        "avg_positive_ratio": 79.078,
+        "avg_price": 13.3,
+        "n_reviews": 6507,
+        "avg_hours": 103.979
+      },
+      {
+        "tag": "Story Rich",
+        "n_games": 1765,
+        "avg_positive_ratio": 83.645,
+        "avg_price": 13.852,
+        "n_reviews": 3567,
+        "avg_hours": 53.905
+      },
+      {
+        "tag": "Puzzle",
+        "n_games": 1522,
+        "avg_positive_ratio": 82.821,
+        "avg_price": 7.648,
+        "n_reviews": 1167,
+        "avg_hours": 23.721
+      },
+      {
+        "tag": "First-Person",
+        "n_games": 1444,
+        "avg_positive_ratio": 77.232,
+        "avg_price": 11.62,
+        "n_reviews": 4157,
+        "avg_hours": 97.926
+      },
+      {
+        "tag": "Exploration",
+        "n_games": 1249,
+        "avg_positive_ratio": 80.058,
+        "avg_price": 12.164,
+        "n_reviews": 2113,
+        "avg_hours": 87.074
+      },
+      {
+        "tag": "Funny",
+        "n_games": 1209,
+        "avg_positive_ratio": 84.254,
+        "avg_price": 9.617,
+        "n_reviews": 2440,
+        "avg_hours": 74.412
+      },
+      {
+        "tag": "3D",
+        "n_games": 1204,
+        "avg_positive_ratio": 77.571,
+        "avg_price": 10.619,
+        "n_reviews": 741,
+        "avg_hours": 78.758
+      },
+      {
+        "tag": "Open World",
+        "n_games": 1188,
+        "avg_positive_ratio": 77.48,
+        "avg_price": 16.318,
+        "n_reviews": 4304,
+        "avg_hours": 100.1
+      },
+      {
+        "tag": "Fantasy",
+        "n_games": 1183,
+        "avg_positive_ratio": 81.5,
+        "avg_price": 12.524,
+        "n_reviews": 1648,
+        "avg_hours": 95.257
+      },
+      {
+        "tag": "Great Soundtrack",
+        "n_games": 1166,
+        "avg_positive_ratio": 86.024,
+        "avg_price": 15.126,
+        "n_reviews": 3678,
+        "avg_hours": 68.258
+      },
+      {
+        "tag": "Free to Play",
+        "n_games": 1156,
+        "avg_positive_ratio": 75.838,
+        "avg_price": 1.763,
+        "n_reviews": 1394,
+        "avg_hours": 124.92
+      },
+      {
+        "tag": "Shooter",
+        "n_games": 1155,
+        "avg_positive_ratio": 78.223,
+        "avg_price": 10.809,
+        "n_reviews": 3502,
+        "avg_hours": 97.1
+      },
+      {
+        "tag": "Co-op",
+        "n_games": 1154,
+        "avg_positive_ratio": 80.019,
+        "avg_price": 14.472,
+        "n_reviews": 4587,
+        "avg_hours": 114.869
+      },
+      {
+        "tag": "Pixel Graphics",
+        "n_games": 1151,
+        "avg_positive_ratio": 85.196,
+        "avg_price": 7.416,
+        "n_reviews": 775,
+        "avg_hours": 64.271
+      },
+      {
+        "tag": "Horror",
+        "n_games": 1130,
+        "avg_positive_ratio": 78.142,
+        "avg_price": 9.721,
+        "n_reviews": 2037,
+        "avg_hours": 63.921
+      }
+    ],
+    "top_tags_by_reviews": [
+      {
+        "tag": "Singleplayer",
+        "n_reviews": 8120,
+        "n_games": 5127,
+        "recommended_ratio": 0.86404
+      },
+      {
+        "tag": "Action",
+        "n_reviews": 7972,
+        "n_games": 4715,
+        "recommended_ratio": 0.84621
+      },
+      {
+        "tag": "Multiplayer",
+        "n_reviews": 6507,
+        "n_games": 2026,
+        "recommended_ratio": 0.82957
+      },
+      {
+        "tag": "Adventure",
+        "n_reviews": 6211,
+        "n_games": 4355,
+        "recommended_ratio": 0.85188
+      },
+      {
+        "tag": "Atmospheric",
+        "n_reviews": 4945,
+        "n_games": 2157,
+        "recommended_ratio": 0.85966
+      },
+      {
+        "tag": "Co-op",
+        "n_reviews": 4587,
+        "n_games": 1154,
+        "recommended_ratio": 0.83213
+      },
+      {
+        "tag": "Open World",
+        "n_reviews": 4304,
+        "n_games": 1188,
+        "recommended_ratio": 0.82272
+      },
+      {
+        "tag": "First-Person",
+        "n_reviews": 4157,
+        "n_games": 1444,
+        "recommended_ratio": 0.83931
+      },
+      {
+        "tag": "Indie",
+        "n_reviews": 3713,
+        "n_games": 5409,
+        "recommended_ratio": 0.89335
+      },
+      {
+        "tag": "Great Soundtrack",
+        "n_reviews": 3678,
+        "n_games": 1166,
+        "recommended_ratio": 0.88282
+      },
+      {
+        "tag": "Story Rich",
+        "n_reviews": 3567,
+        "n_games": 1765,
+        "recommended_ratio": 0.86683
+      },
+      {
+        "tag": "Shooter",
+        "n_reviews": 3502,
+        "n_games": 1155,
+        "recommended_ratio": 0.82696
+      },
+      {
+        "tag": "RPG",
+        "n_reviews": 3163,
+        "n_games": 2217,
+        "recommended_ratio": 0.82327
+      },
+      {
+        "tag": "FPS",
+        "n_reviews": 3120,
+        "n_games": 842,
+        "recommended_ratio": 0.81859
+      },
+      {
+        "tag": "Online Co-Op",
+        "n_reviews": 2914,
+        "n_games": 680,
+        "recommended_ratio": 0.82258
+      },
+      {
+        "tag": "Third Person",
+        "n_reviews": 2787,
+        "n_games": 930,
+        "recommended_ratio": 0.83674
+      },
+      {
+        "tag": "Strategy",
+        "n_reviews": 2651,
+        "n_games": 2317,
+        "recommended_ratio": 0.8476
+      },
+      {
+        "tag": "Simulation",
+        "n_reviews": 2637,
+        "n_games": 2522,
+        "recommended_ratio": 0.84376
+      },
+      {
+        "tag": "Sandbox",
+        "n_reviews": 2634,
+        "n_games": 783,
+        "recommended_ratio": 0.84472
+      },
+      {
+        "tag": "Survival",
+        "n_reviews": 2488,
+        "n_games": 878,
+        "recommended_ratio": 0.8332
+      },
+      {
+        "tag": "Funny",
+        "n_reviews": 2440,
+        "n_games": 1209,
+        "recommended_ratio": 0.88525
+      },
+      {
+        "tag": "Sci-fi",
+        "n_reviews": 2206,
+        "n_games": 960,
+        "recommended_ratio": 0.85313
+      },
+      {
+        "tag": "Exploration",
+        "n_reviews": 2113,
+        "n_games": 1249,
+        "recommended_ratio": 0.8566
+      },
+      {
+        "tag": "PvP",
+        "n_reviews": 2112,
+        "n_games": 700,
+        "recommended_ratio": 0.7893
+      },
+      {
+        "tag": "Gore",
+        "n_reviews": 2064,
+        "n_games": 830,
+        "recommended_ratio": 0.84641
+      }
+    ],
+    "price_distribution": [
+      {
+        "price_bin": "Miễn phí",
+        "bin_order": 0,
+        "n_games": 1783,
+        "avg_positive_ratio": 77.058,
+        "n_reviews": 1593,
+        "recommended_ratio": 0.76522
+      },
+      {
+        "price_bin": "< $5",
+        "bin_order": 1,
+        "n_games": 3196,
+        "avg_positive_ratio": 77.201,
+        "n_reviews": 714,
+        "recommended_ratio": 0.88235
+      },
+      {
+        "price_bin": "$5–10",
+        "bin_order": 2,
+        "n_games": 1995,
+        "avg_positive_ratio": 78.407,
+        "n_reviews": 1008,
+        "recommended_ratio": 0.8869
+      },
+      {
+        "price_bin": "$10–20",
+        "bin_order": 3,
+        "n_games": 1925,
+        "avg_positive_ratio": 79.863,
+        "n_reviews": 2472,
+        "recommended_ratio": 0.88875
+      },
+      {
+        "price_bin": "$20–30",
+        "bin_order": 4,
+        "n_games": 572,
+        "avg_positive_ratio": 80.503,
+        "n_reviews": 1761,
+        "recommended_ratio": 0.87961
+      },
+      {
+        "price_bin": "$30–50",
+        "bin_order": 5,
+        "n_games": 363,
+        "avg_positive_ratio": 80.383,
+        "n_reviews": 1670,
+        "recommended_ratio": 0.84671
+      },
+      {
+        "price_bin": "≥ $50",
+        "bin_order": 6,
+        "n_games": 166,
+        "avg_positive_ratio": 76.373,
+        "n_reviews": 753,
+        "recommended_ratio": 0.7915
+      }
+    ],
+    "rating_distribution": [
+      {
+        "rating": "Overwhelmingly Positive",
+        "n_games": 452,
+        "avg_positive_ratio": 96.219,
+        "avg_price": 13.813,
+        "user_reviews": 19897000
+      },
+      {
+        "rating": "Positive",
+        "n_games": 2270,
+        "avg_positive_ratio": 91.154,
+        "avg_price": 6.553,
+        "user_reviews": 49886
+      },
+      {
+        "rating": "Very Positive",
+        "n_games": 3097,
+        "avg_positive_ratio": 88.699,
+        "avg_price": 12.209,
+        "user_reviews": 46637859
+      },
+      {
+        "rating": "Mostly Positive",
+        "n_games": 1590,
+        "avg_positive_ratio": 74.667,
+        "avg_price": 9.773,
+        "user_reviews": 6276402
+      },
+      {
+        "rating": "Mixed",
+        "n_games": 2208,
+        "avg_positive_ratio": 57.894,
+        "avg_price": 9.105,
+        "user_reviews": 6026624
+      },
+      {
+        "rating": "Mostly Negative",
+        "n_games": 306,
+        "avg_positive_ratio": 31.186,
+        "avg_price": 7.429,
+        "user_reviews": 231192
+      },
+      {
+        "rating": "Very Negative",
+        "n_games": 13,
+        "avg_positive_ratio": 14.769,
+        "avg_price": 8.529,
+        "user_reviews": 2183
+      },
+      {
+        "rating": "Overwhelmingly Negative",
+        "n_games": 3,
+        "avg_positive_ratio": 14.333,
+        "avg_price": 9.327,
+        "user_reviews": 7135
+      },
+      {
+        "rating": "Negative",
+        "n_games": 61,
+        "avg_positive_ratio": 12.311,
+        "avg_price": 9.399,
+        "user_reviews": 1136
+      }
+    ],
+    "hours_hist_raw": [
+      {
+        "bin_start": 0,
+        "n": 4391
+      },
+      {
+        "bin_start": 20,
+        "n": 1583
+      },
+      {
+        "bin_start": 40,
+        "n": 858
+      },
+      {
+        "bin_start": 60,
+        "n": 542
+      },
+      {
+        "bin_start": 80,
+        "n": 398
+      },
+      {
+        "bin_start": 100,
+        "n": 279
+      },
+      {
+        "bin_start": 120,
+        "n": 220
+      },
+      {
+        "bin_start": 140,
+        "n": 174
+      },
+      {
+        "bin_start": 160,
+        "n": 164
+      },
+      {
+        "bin_start": 180,
+        "n": 129
+      },
+      {
+        "bin_start": 200,
+        "n": 110
+      },
+      {
+        "bin_start": 220,
+        "n": 98
+      },
+      {
+        "bin_start": 240,
+        "n": 81
+      },
+      {
+        "bin_start": 260,
+        "n": 80
+      },
+      {
+        "bin_start": 280,
+        "n": 68
+      },
+      {
+        "bin_start": 300,
+        "n": 69
+      },
+      {
+        "bin_start": 320,
+        "n": 50
+      },
+      {
+        "bin_start": 340,
+        "n": 48
+      },
+      {
+        "bin_start": 360,
+        "n": 37
+      },
+      {
+        "bin_start": 380,
+        "n": 47
+      },
+      {
+        "bin_start": 400,
+        "n": 34
+      },
+      {
+        "bin_start": 420,
+        "n": 37
+      },
+      {
+        "bin_start": 440,
+        "n": 39
+      },
+      {
+        "bin_start": 460,
+        "n": 23
+      },
+      {
+        "bin_start": 480,
+        "n": 24
+      },
+      {
+        "bin_start": 500,
+        "n": 28
+      },
+      {
+        "bin_start": 520,
+        "n": 27
+      },
+      {
+        "bin_start": 540,
+        "n": 27
+      },
+      {
+        "bin_start": 560,
+        "n": 20
+      },
+      {
+        "bin_start": 580,
+        "n": 19
+      },
+      {
+        "bin_start": 600,
+        "n": 15
+      },
+      {
+        "bin_start": 620,
+        "n": 19
+      },
+      {
+        "bin_start": 640,
+        "n": 11
+      },
+      {
+        "bin_start": 660,
+        "n": 22
+      },
+      {
+        "bin_start": 680,
+        "n": 14
+      },
+      {
+        "bin_start": 700,
+        "n": 12
+      },
+      {
+        "bin_start": 720,
+        "n": 14
+      },
+      {
+        "bin_start": 740,
+        "n": 14
+      },
+      {
+        "bin_start": 760,
+        "n": 18
+      },
+      {
+        "bin_start": 780,
+        "n": 13
+      },
+      {
+        "bin_start": 800,
+        "n": 18
+      },
+      {
+        "bin_start": 820,
+        "n": 14
+      },
+      {
+        "bin_start": 840,
+        "n": 13
+      },
+      {
+        "bin_start": 860,
+        "n": 10
+      },
+      {
+        "bin_start": 880,
+        "n": 10
+      },
+      {
+        "bin_start": 900,
+        "n": 10
+      },
+      {
+        "bin_start": 920,
+        "n": 10
+      },
+      {
+        "bin_start": 940,
+        "n": 12
+      },
+      {
+        "bin_start": 960,
+        "n": 10
+      },
+      {
+        "bin_start": 980,
+        "n": 8
+      }
+    ],
+    "hours_hist_log1p": [
+      {
+        "bin_start": 0.0,
+        "n": 91
+      },
+      {
+        "bin_start": 0.25,
+        "n": 176
+      },
+      {
+        "bin_start": 0.5,
+        "n": 249
+      },
+      {
+        "bin_start": 0.75,
+        "n": 176
+      },
+      {
+        "bin_start": 1.0,
+        "n": 192
+      },
+      {
+        "bin_start": 1.25,
+        "n": 295
+      },
+      {
+        "bin_start": 1.5,
+        "n": 401
+      },
+      {
+        "bin_start": 1.75,
+        "n": 458
+      },
+      {
+        "bin_start": 2.0,
+        "n": 541
+      },
+      {
+        "bin_start": 2.25,
+        "n": 505
+      },
+      {
+        "bin_start": 2.5,
+        "n": 558
+      },
+      {
+        "bin_start": 2.75,
+        "n": 657
+      },
+      {
+        "bin_start": 3.0,
+        "n": 603
+      },
+      {
+        "bin_start": 3.25,
+        "n": 605
+      },
+      {
+        "bin_start": 3.5,
+        "n": 549
+      },
+      {
+        "bin_start": 3.75,
+        "n": 572
+      },
+      {
+        "bin_start": 4.0,
+        "n": 480
+      },
+      {
+        "bin_start": 4.25,
+        "n": 478
+      },
+      {
+        "bin_start": 4.5,
+        "n": 406
+      },
+      {
+        "bin_start": 4.75,
+        "n": 345
+      },
+      {
+        "bin_start": 5.0,
+        "n": 336
+      },
+      {
+        "bin_start": 5.25,
+        "n": 287
+      },
+      {
+        "bin_start": 5.5,
+        "n": 264
+      },
+      {
+        "bin_start": 5.75,
+        "n": 204
+      },
+      {
+        "bin_start": 6.0,
+        "n": 178
+      },
+      {
+        "bin_start": 6.25,
+        "n": 147
+      },
+      {
+        "bin_start": 6.5,
+        "n": 145
+      },
+      {
+        "bin_start": 6.75,
+        "n": 73
+      }
+    ],
+    "hours_quantiles": [
+      {
+        "mean": 87.302,
+        "std": 156.455,
+        "q_hours": [
+          2.9000000953674316,
+          8.100000381469727,
+          25.700000762939453,
+          84.30000305175781,
+          248.0,
+          425.1000061035156,
+          816.0999755859375
+        ],
+        "skew_hours": 3.1189,
+        "skew_log1p_hours": 0.1196,
+        "kurt_hours": 10.6219,
+        "kurt_log1p_hours": -0.6065,
+        "n_near_cap": 1
+      }
+    ],
+    "implicit_score_hist": [
+      {
+        "bin_start": 0.0,
+        "is_recommended": false,
+        "n": 369
+      },
+      {
+        "bin_start": 0.0,
+        "is_recommended": true,
+        "n": 42
+      },
+      {
+        "bin_start": 0.25,
+        "is_recommended": false,
+        "n": 340
+      },
+      {
+        "bin_start": 0.25,
+        "is_recommended": true,
+        "n": 108
+      },
+      {
+        "bin_start": 0.5,
+        "is_recommended": false,
+        "n": 302
+      },
+      {
+        "bin_start": 0.5,
+        "is_recommended": true,
+        "n": 130
+      },
+      {
+        "bin_start": 0.75,
+        "is_recommended": false,
+        "n": 249
+      },
+      {
+        "bin_start": 0.75,
+        "is_recommended": true,
+        "n": 99
+      },
+      {
+        "bin_start": 1.0,
+        "is_recommended": false,
+        "n": 145
+      },
+      {
+        "bin_start": 1.0,
+        "is_recommended": true,
+        "n": 136
+      },
+      {
+        "bin_start": 1.25,
+        "is_recommended": false,
+        "n": 67
+      },
+      {
+        "bin_start": 1.25,
+        "is_recommended": true,
+        "n": 235
+      },
+      {
+        "bin_start": 1.5,
+        "is_recommended": true,
+        "n": 331
+      },
+      {
+        "bin_start": 1.75,
+        "is_recommended": true,
+        "n": 376
+      },
+      {
+        "bin_start": 2.0,
+        "is_recommended": true,
+        "n": 477
+      },
+      {
+        "bin_start": 2.25,
+        "is_recommended": true,
+        "n": 441
+      },
+      {
+        "bin_start": 2.5,
+        "is_recommended": true,
+        "n": 495
+      },
+      {
+        "bin_start": 2.75,
+        "is_recommended": true,
+        "n": 585
+      },
+      {
+        "bin_start": 3.0,
+        "is_recommended": true,
+        "n": 555
+      },
+      {
+        "bin_start": 3.25,
+        "is_recommended": true,
+        "n": 537
+      },
+      {
+        "bin_start": 3.5,
+        "is_recommended": true,
+        "n": 498
+      },
+      {
+        "bin_start": 3.75,
+        "is_recommended": true,
+        "n": 510
+      },
+      {
+        "bin_start": 4.0,
+        "is_recommended": true,
+        "n": 431
+      },
+      {
+        "bin_start": 4.25,
+        "is_recommended": true,
+        "n": 429
+      },
+      {
+        "bin_start": 4.5,
+        "is_recommended": true,
+        "n": 359
+      },
+      {
+        "bin_start": 4.75,
+        "is_recommended": true,
+        "n": 303
+      },
+      {
+        "bin_start": 5.0,
+        "is_recommended": true,
+        "n": 299
+      },
+      {
+        "bin_start": 5.25,
+        "is_recommended": true,
+        "n": 252
+      },
+      {
+        "bin_start": 5.5,
+        "is_recommended": true,
+        "n": 240
+      },
+      {
+        "bin_start": 5.75,
+        "is_recommended": true,
+        "n": 177
+      },
+      {
+        "bin_start": 6.0,
+        "is_recommended": true,
+        "n": 156
+      },
+      {
+        "bin_start": 6.25,
+        "is_recommended": true,
+        "n": 124
+      },
+      {
+        "bin_start": 6.5,
+        "is_recommended": true,
+        "n": 115
+      },
+      {
+        "bin_start": 6.75,
+        "is_recommended": true,
+        "n": 59
+      }
+    ],
+    "recommendation_ratio": [
+      {
+        "is_recommended": true,
+        "n": 8499,
+        "ratio": 0.85237,
+        "avg_hours": 88.533,
+        "median_hours": 27.799999237060547
+      },
+      {
+        "is_recommended": false,
+        "n": 1472,
+        "ratio": 0.14763,
+        "avg_hours": 80.193,
+        "median_hours": 12.600000381469727
+      }
+    ],
+    "top_rated_games": [
+      {
+        "app_id": 431730,
+        "title": "Aseprite",
+        "release_year": 2016,
+        "price_final": 20.0,
+        "positive_ratio": 99.0,
+        "user_reviews": 11608,
+        "rating": "Overwhelmingly Positive",
+        "n_reviews_clean": 2
+      },
+      {
+        "app_id": 1144400,
+        "title": "Senren＊Banka",
+        "release_year": 2020,
+        "price_final": 34.9900016784668,
+        "positive_ratio": 99.0,
+        "user_reviews": 11410,
+        "rating": "Overwhelmingly Positive",
+        "n_reviews_clean": 1
+      },
+      {
+        "app_id": 1055540,
+        "title": "A Short Hike",
+        "release_year": 2019,
+        "price_final": 7.989999771118164,
+        "positive_ratio": 99.0,
+        "user_reviews": 10534,
+        "rating": "Overwhelmingly Positive",
+        "n_reviews_clean": 3
+      },
+      {
+        "app_id": 431960,
+        "title": "Wallpaper Engine",
+        "release_year": 2018,
+        "price_final": 4.0,
+        "positive_ratio": 98.0,
+        "user_reviews": 637341,
+        "rating": "Overwhelmingly Positive",
+        "n_reviews_clean": 40
+      },
+      {
+        "app_id": 413150,
+        "title": "Stardew Valley",
+        "release_year": 2016,
+        "price_final": 15.0,
+        "positive_ratio": 98.0,
+        "user_reviews": 505882,
+        "rating": "Overwhelmingly Positive",
+        "n_reviews_clean": 21
+      },
+      {
+        "app_id": 620,
+        "title": "Portal 2",
+        "release_year": 2011,
+        "price_final": 10.0,
+        "positive_ratio": 98.0,
+        "user_reviews": 293053,
+        "rating": "Overwhelmingly Positive",
+        "n_reviews_clean": 41
+      },
+      {
+        "app_id": 1145360,
+        "title": "Hades",
+        "release_year": 2020,
+        "price_final": 25.0,
+        "positive_ratio": 98.0,
+        "user_reviews": 214267,
+        "rating": "Overwhelmingly Positive",
+        "n_reviews_clean": 35
+      },
+      {
+        "app_id": 1794680,
+        "title": "Vampire Survivors",
+        "release_year": 2022,
+        "price_final": 5.0,
+        "positive_ratio": 98.0,
+        "user_reviews": 197109,
+        "rating": "Overwhelmingly Positive",
+        "n_reviews_clean": 22
+      },
+      {
+        "app_id": 1118200,
+        "title": "People Playground",
+        "release_year": 2019,
+        "price_final": 10.0,
+        "positive_ratio": 98.0,
+        "user_reviews": 195164,
+        "rating": "Overwhelmingly Positive",
+        "n_reviews_clean": 8
+      },
+      {
+        "app_id": 294100,
+        "title": "RimWorld",
+        "release_year": 2018,
+        "price_final": 35.0,
+        "positive_ratio": 98.0,
+        "user_reviews": 140668,
+        "rating": "Overwhelmingly Positive",
+        "n_reviews_clean": 24
+      },
+      {
+        "app_id": 400,
+        "title": "Portal",
+        "release_year": 2007,
+        "price_final": 10.0,
+        "positive_ratio": 98.0,
+        "user_reviews": 117868,
+        "rating": "Overwhelmingly Positive",
+        "n_reviews_clean": 20
+      },
+      {
+        "app_id": 508440,
+        "title": "Totally Accurate Battle Simulator",
+        "release_year": 2021,
+        "price_final": 20.0,
+        "positive_ratio": 98.0,
+        "user_reviews": 104218,
+        "rating": "Overwhelmingly Positive",
+        "n_reviews_clean": 5
+      },
+      {
+        "app_id": 546560,
+        "title": "Half-Life: Alyx",
+        "release_year": 2020,
+        "price_final": 60.0,
+        "positive_ratio": 98.0,
+        "user_reviews": 71472,
+        "rating": "Overwhelmingly Positive",
+        "n_reviews_clean": 14
+      },
+      {
+        "app_id": 1229490,
+        "title": "ULTRAKILL",
+        "release_year": 2020,
+        "price_final": 25.0,
+        "positive_ratio": 98.0,
+        "user_reviews": 67817,
+        "rating": "Overwhelmingly Positive",
+        "n_reviews_clean": 16
+      },
+      {
+        "app_id": 460950,
+        "title": "Katana ZERO",
+        "release_year": 2019,
+        "price_final": 14.989999771118164,
+        "positive_ratio": 98.0,
+        "user_reviews": 51364,
+        "rating": "Overwhelmingly Positive",
+        "n_reviews_clean": 17
+      },
+      {
+        "app_id": 253230,
+        "title": "A Hat in Time",
+        "release_year": 2017,
+        "price_final": 30.0,
+        "positive_ratio": 98.0,
+        "user_reviews": 38270,
+        "rating": "Overwhelmingly Positive",
+        "n_reviews_clean": 12
+      },
+      {
+        "app_id": 1089980,
+        "title": "The Henry Stickmin Collection",
+        "release_year": 2020,
+        "price_final": 7.0,
+        "positive_ratio": 98.0,
+        "user_reviews": 37065,
+        "rating": "Overwhelmingly Positive",
+        "n_reviews_clean": 11
+      },
+      {
+        "app_id": 2231450,
+        "title": "Pizza Tower",
+        "release_year": 2023,
+        "price_final": 20.0,
+        "positive_ratio": 98.0,
+        "user_reviews": 35131,
+        "rating": "Overwhelmingly Positive",
+        "n_reviews_clean": 0
+      },
+      {
+        "app_id": 420530,
+        "title": "OneShot",
+        "release_year": 2016,
+        "price_final": 9.989999771118164,
+        "positive_ratio": 98.0,
+        "user_reviews": 30937,
+        "rating": "Overwhelmingly Positive",
+        "n_reviews_clean": 6
+      },
+      {
+        "app_id": 1288310,
+        "title": "Firework",
+        "release_year": 2021,
+        "price_final": 5.989999771118164,
+        "positive_ratio": 98.0,
+        "user_reviews": 28268,
+        "rating": "Overwhelmingly Positive",
+        "n_reviews_clean": 3
+      }
+    ],
+    "most_reviewed_games": [
+      {
+        "app_id": 440,
+        "title": "Team Fortress 2",
+        "release_year": 2007,
+        "price_final": 0.0,
+        "positive_ratio": 93.0,
+        "n_reviews_clean": 71,
+        "rec_ratio_clean": 0.9014000296592712,
+        "avg_hours": 270.239990234375
+      },
+      {
+        "app_id": 377160,
+        "title": "Fallout 4",
+        "release_year": 2015,
+        "price_final": 20.0,
+        "positive_ratio": 83.0,
+        "n_reviews_clean": 61,
+        "rec_ratio_clean": 0.8525000214576721,
+        "avg_hours": 167.00999450683594
+      },
+      {
+        "app_id": 374320,
+        "title": "DARK SOULS™ III",
+        "release_year": 2016,
+        "price_final": 30.0,
+        "positive_ratio": 94.0,
+        "n_reviews_clean": 59,
+        "rec_ratio_clean": 0.932200014591217,
+        "avg_hours": 202.36000061035156
+      },
+      {
+        "app_id": 1091500,
+        "title": "Cyberpunk 2077",
+        "release_year": 2020,
+        "price_final": 60.0,
+        "positive_ratio": 80.0,
+        "n_reviews_clean": 59,
+        "rec_ratio_clean": 0.64410001039505,
+        "avg_hours": 95.80999755859375
+      },
+      {
+        "app_id": 359550,
+        "title": "Tom Clancy's Rainbow Six® Siege",
+        "release_year": 2015,
+        "price_final": 20.0,
+        "positive_ratio": 86.0,
+        "n_reviews_clean": 51,
+        "rec_ratio_clean": 0.7451000213623047,
+        "avg_hours": 249.6300048828125
+      },
+      {
+        "app_id": 1085660,
+        "title": "Destiny 2",
+        "release_year": 2019,
+        "price_final": 0.0,
+        "positive_ratio": 81.0,
+        "n_reviews_clean": 50,
+        "rec_ratio_clean": 0.800000011920929,
+        "avg_hours": 355.760009765625
+      },
+      {
+        "app_id": 550,
+        "title": "Left 4 Dead 2",
+        "release_year": 2009,
+        "price_final": 10.0,
+        "positive_ratio": 97.0,
+        "n_reviews_clean": 49,
+        "rec_ratio_clean": 0.9592000246047974,
+        "avg_hours": 139.22000122070312
+      },
+      {
+        "app_id": 49520,
+        "title": "Borderlands 2",
+        "release_year": 2012,
+        "price_final": 20.0,
+        "positive_ratio": 95.0,
+        "n_reviews_clean": 46,
+        "rec_ratio_clean": 0.8478000164031982,
+        "avg_hours": 98.37999725341797
+      },
+      {
+        "app_id": 394360,
+        "title": "Hearts of Iron IV",
+        "release_year": 2016,
+        "price_final": 40.0,
+        "positive_ratio": 92.0,
+        "n_reviews_clean": 46,
+        "rec_ratio_clean": 0.8913000226020813,
+        "avg_hours": 372.19000244140625
+      },
+      {
+        "app_id": 275850,
+        "title": "No Man's Sky",
+        "release_year": 2016,
+        "price_final": 60.0,
+        "positive_ratio": 76.0,
+        "n_reviews_clean": 45,
+        "rec_ratio_clean": 0.733299970626831,
+        "avg_hours": 125.9000015258789
+      },
+      {
+        "app_id": 444090,
+        "title": "Paladins®",
+        "release_year": 2018,
+        "price_final": 0.0,
+        "positive_ratio": 85.0,
+        "n_reviews_clean": 45,
+        "rec_ratio_clean": 0.8222000002861023,
+        "avg_hours": 112.33000183105469
+      },
+      {
+        "app_id": 304930,
+        "title": "Unturned",
+        "release_year": 2017,
+        "price_final": 0.0,
+        "positive_ratio": 91.0,
+        "n_reviews_clean": 44,
+        "rec_ratio_clean": 0.9090999960899353,
+        "avg_hours": 141.16000366210938
+      },
+      {
+        "app_id": 292030,
+        "title": "The Witcher® 3: Wild Hunt",
+        "release_year": 2015,
+        "price_final": 40.0,
+        "positive_ratio": 96.0,
+        "n_reviews_clean": 44,
+        "rec_ratio_clean": 0.9545000195503235,
+        "avg_hours": 127.7699966430664
+      },
+      {
+        "app_id": 620,
+        "title": "Portal 2",
+        "release_year": 2011,
+        "price_final": 10.0,
+        "positive_ratio": 98.0,
+        "n_reviews_clean": 41,
+        "rec_ratio_clean": 1.0,
+        "avg_hours": 64.73999786376953
+      },
+      {
+        "app_id": 346110,
+        "title": "ARK: Survival Evolved",
+        "release_year": 2017,
+        "price_final": 15.0,
+        "positive_ratio": 83.0,
+        "n_reviews_clean": 41,
+        "rec_ratio_clean": 0.7073000073432922,
+        "avg_hours": 290.489990234375
+      },
+      {
+        "app_id": 271590,
+        "title": "Grand Theft Auto V",
+        "release_year": 2015,
+        "price_final": 0.0,
+        "positive_ratio": 86.0,
+        "n_reviews_clean": 40,
+        "rec_ratio_clean": 0.6000000238418579,
+        "avg_hours": 348.95001220703125
+      },
+      {
+        "app_id": 431960,
+        "title": "Wallpaper Engine",
+        "release_year": 2018,
+        "price_final": 4.0,
+        "positive_ratio": 98.0,
+        "n_reviews_clean": 40,
+        "rec_ratio_clean": 1.0,
+        "avg_hours": 134.19000244140625
+      },
+      {
+        "app_id": 4000,
+        "title": "Garry's Mod",
+        "release_year": 2006,
+        "price_final": 10.0,
+        "positive_ratio": 96.0,
+        "n_reviews_clean": 39,
+        "rec_ratio_clean": 0.9230999946594238,
+        "avg_hours": 288.8399963378906
+      },
+      {
+        "app_id": 945360,
+        "title": "Among Us",
+        "release_year": 2018,
+        "price_final": 3.0,
+        "positive_ratio": 92.0,
+        "n_reviews_clean": 39,
+        "rec_ratio_clean": 0.8974000215530396,
+        "avg_hours": 65.8499984741211
+      },
+      {
+        "app_id": 218620,
+        "title": "PAYDAY 2",
+        "release_year": 2013,
+        "price_final": 10.0,
+        "positive_ratio": 89.0,
+        "n_reviews_clean": 36,
+        "rec_ratio_clean": 0.8611000180244446,
+        "avg_hours": 176.0
+      }
+    ],
+    "user_activity_dist": [
+      {
+        "reviews_bin": "3–4",
+        "bin_order": 4,
+        "n_users": 1,
+        "n_reviews": 4
+      },
+      {
+        "reviews_bin": "5–9",
+        "bin_order": 5,
+        "n_users": 665,
+        "n_reviews": 4218
+      },
+      {
+        "reviews_bin": "10–19",
+        "bin_order": 10,
+        "n_users": 207,
+        "n_reviews": 2734
+      },
+      {
+        "reviews_bin": "20–49",
+        "bin_order": 20,
+        "n_users": 71,
+        "n_reviews": 2073
+      },
+      {
+        "reviews_bin": "≥ 50",
+        "bin_order": 50,
+        "n_users": 12,
+        "n_reviews": 942
+      }
+    ],
+    "platform_support": [
+      {
+        "win": 0.9849,
+        "mac": 0.2714,
+        "linux": 0.1869,
+        "steam_deck": 0.9999
+      }
+    ]
+  },
+  "stage_seconds": {
+    "eda_kpi_summary": 1.71,
+    "eda_games_by_year": 0.59,
+    "eda_reviews_by_year": 0.7,
+    "eda_top_tags": 0.55,
+    "eda_top_tags_by_reviews": 0.41,
+    "eda_price_distribution": 0.52,
+    "eda_rating_distribution": 0.39,
+    "eda_hours_hist_raw": 0.4,
+    "eda_hours_hist_log1p": 0.37,
+    "eda_hours_quantiles": 0.64,
+    "eda_implicit_score_hist": 0.32,
+    "eda_recommendation_ratio": 0.33,
+    "eda_top_rated_games": 0.21,
+    "eda_most_reviewed_games": 0.18,
+    "eda_user_activity_dist": 0.26,
+    "eda_platform_support": 0.21
+  },
+  "total_seconds": 12.1,
+  "output": "/workspace/steam-bigdata-analytics/data/sample_run/output/market_stats"
+}

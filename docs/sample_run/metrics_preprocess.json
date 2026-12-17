@@ -1,0 +1,203 @@
+{
+  "input_base": "/workspace/steam-bigdata-analytics/data/sample",
+  "output_base": "/workspace/steam-bigdata-analytics/data/sample_run/processed",
+  "spark_version": "3.5.10",
+  "params": {
+    "hours_rule": "0 < hours <= 1000.0",
+    "negative_weight": 0.2,
+    "implicit_score": "log1p(hours) * (1.0 if is_recommended else 0.2)"
+  },
+  "raw": {
+    "games": {
+      "rows": 10000,
+      "nulls": {
+        "app_id": 0,
+        "title": 0,
+        "date_release": 0,
+        "win": 0,
+        "mac": 0,
+        "linux": 0,
+        "rating": 0,
+        "positive_ratio": 0,
+        "user_reviews": 0,
+        "price_final": 0,
+        "price_original": 0,
+        "discount": 0,
+        "steam_deck": 0
+      }
+    },
+    "users": {
+      "rows": 956,
+      "nulls": {
+        "user_id": 0,
+        "products": 0,
+        "reviews": 0
+      }
+    },
+    "recommendations": {
+      "rows": 9997,
+      "nulls": {
+        "app_id": 0,
+        "helpful": 0,
+        "funny": 0,
+        "date": 0,
+        "is_recommended": 0,
+        "hours": 0,
+        "user_id": 0,
+        "review_id": 0
+      },
+      "distinct_users": 956,
+      "distinct_apps": 1730,
+      "hours_stats": {
+        "min": 0.0,
+        "max": 999.5999755859375,
+        "mean": 87.075,
+        "p25": 8.0,
+        "median": 25.5,
+        "p75": 84.0,
+        "p90": 247.6999969482422,
+        "p99": 816.0999755859375,
+        "p99.9": 978.0999755859375
+      },
+      "recommended_ratio": 0.85146,
+      "date_range": [
+        "2010-12-16",
+        "2022-12-31"
+      ]
+    },
+    "games_metadata": {
+      "rows": 10000,
+      "nulls": {
+        "app_id": 0,
+        "description": 0,
+        "tags": 0
+      },
+      "empty_tags": 608,
+      "empty_description": 2130
+    }
+  },
+  "quality_audit": {
+    "dup_review_id": 0,
+    "dup_user_app_pairs": 0,
+    "rows_in_dup_user_app_pairs": 0,
+    "hours_null": 0,
+    "hours_eq_0": 26,
+    "hours_lt_0": 0,
+    "hours_gt_cap": 0,
+    "hours_eq_cap": 0,
+    "recs_app_not_in_games": 0,
+    "recs_user_not_in_users": 0,
+    "dup_game_app_id": 0,
+    "dup_user_id": 0,
+    "games_without_metadata": 0
+  },
+  "cleaning_steps": {
+    "start": 9997,
+    "after_drop_null_keys": 9997,
+    "after_hours_filter": 9971,
+    "after_valid_app_id": 9971,
+    "after_dedup_user_app": 9971
+  },
+  "indexer": {
+    "num_user_labels": 956,
+    "num_app_labels": 1727,
+    "app_idx_method": "pyspark.ml.feature.StringIndexer(stringOrderType='frequencyDesc')",
+    "user_idx_method": "Frequency-ordered row_number (tương đương StringIndexer frequencyDesc); StringIndexer gốc bị OutOfMemoryError với 13,7 triệu nhãn trên driver 9 GB",
+    "order": "frequencyDesc (idx 0 = user/game có nhiều review nhất)"
+  },
+  "output_rows": {
+    "recommendations_clean": 9971,
+    "users_features": 956,
+    "games_enriched": 10000
+  },
+  "clean_recommendations": {
+    "distinct_users": 956,
+    "distinct_apps": 1727,
+    "recommended_ratio": 0.85237,
+    "implicit_score": {
+      "min": 0.0191,
+      "max": 6.9084,
+      "mean": 3.0203,
+      "std": 1.7131
+    },
+    "rows_by_year": {
+      "2010": 1,
+      "2011": 10,
+      "2012": 21,
+      "2013": 70,
+      "2014": 258,
+      "2015": 397,
+      "2016": 601,
+      "2017": 748,
+      "2018": 787,
+      "2019": 1029,
+      "2020": 1835,
+      "2021": 2138,
+      "2022": 2076
+    }
+  },
+  "users_features_summary": {
+    "total_hours": {
+      "min": 12.0,
+      "median": 685.7,
+      "mean": 910.553,
+      "max": 5828.6
+    },
+    "num_games": {
+      "min": 5.0,
+      "median": 142.0,
+      "mean": 265.698,
+      "max": 9094.0
+    },
+    "num_reviews": {
+      "min": 4.0,
+      "median": 7.0,
+      "mean": 10.43,
+      "max": 169.0
+    },
+    "positive_ratio": {
+      "min": 0.1,
+      "median": 0.938,
+      "mean": 0.863,
+      "max": 1.0
+    }
+  },
+  "games_enriched_summary": {
+    "with_app_idx": 1727,
+    "with_tags": 9392,
+    "distinct_tags": 440,
+    "free_games": 1783
+  },
+  "storage": {
+    "raw_bytes": {
+      "games.csv": 958300,
+      "users.csv": 13729,
+      "recommendations.csv": 491216,
+      "games_metadata.json": 3494642
+    },
+    "raw_total_mb": 4.73,
+    "parquet_bytes": {
+      "recommendations_clean.parquet": 300099,
+      "users_features.parquet": 23291,
+      "games_enriched.parquet": 1618015,
+      "user_index_map.parquet": 8365,
+      "app_index_map.parquet": 19565
+    },
+    "parquet_main_tables_total_mb": 1.85,
+    "recommendations_csv_mb": 0.47,
+    "recommendations_parquet_mb": 0.29,
+    "recommendations_compression_ratio": 1.64,
+    "note": "recommendations_clean.parquet có thêm 4 cột mới (user_idx, app_idx, implicit_score, year) nhưng vẫn nhỏ hơn CSV nhờ lưu cột + nén Snappy + mã hóa dictionary/RLE."
+  },
+  "stage_seconds": {
+    "1_read_raw_and_profile": 4.88,
+    "2_quality_audit": 1.71,
+    "3_clean_recommendations": 0.94,
+    "4_string_indexer": 3.19,
+    "5_write_recommendations_clean": 1.45,
+    "6_users_features": 0.69,
+    "7_games_enriched": 1.23,
+    "8_storage_sizes": 0.01
+  },
+  "total_seconds": 16.12
+}

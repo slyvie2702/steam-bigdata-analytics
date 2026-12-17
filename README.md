@@ -89,3 +89,78 @@ steam-bigdata-analytics/
 
 ## 7. Nguồn dữ liệu
 - Kaggle: [Game Recommendations on Steam](https://www.kaggle.com/datasets/antonkozyriev/game-recommendations-on-steam)
+
+
+---
+
+## 8. Hướng dẫn chạy nhanh (Giai đoạn 2)
+
+### 8.1. Cài đặt môi trường (Windows PowerShell 5.1)
+\`\`\`powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+# Cần Java 17: cài Temurin JDK 17 và đặt JAVA_HOME
+\`\`\`
+Tải dữ liệu Kaggle (đặt \`kaggle.json\` hoặc biến môi trường KAGGLE_USERNAME/KAGGLE_KEY):
+\`\`\`powershell
+kaggle datasets download -d antonkozyriev/game-recommendations-on-steam -p data/raw --unzip
+\`\`\`
+
+### 8.2. Chế độ local (Spark local[*], không cần Docker)
+\`\`\`powershell
+.\run_pipeline.ps1 -Sample      # bộ mẫu 10k dòng, vài phút
+.\run_pipeline.ps1              # toàn bộ dữ liệu Kaggle
+\`\`\`
+\`\`\`bash
+./run_pipeline.sh --sample
+./run_pipeline.sh
+./run_pipeline.sh --with-benchmark   # thêm benchmark Spark/Parquet vs MongoDB (đặt MONGOD_BIN nếu dùng mongod portable)
+\`\`\`
+Pipeline: preprocess → enrich_tags (nếu có \`data/external/steamspy_tags_missing.json\`) → eda → kmeans → als → export_serving → figures.
+
+### 8.3. Chế độ Docker (HDFS + Spark + MongoDB)
+\`\`\`powershell
+cd docker
+docker compose up -d --build
+docker exec namenode bash /upload_to_hdfs.sh
+cd ..
+.\run_pipeline.ps1 -Docker
+\`\`\`
+Chi tiết: [\`docker/README.md\`](docker/README.md). Mọi script PySpark nhận \`--input-base\` / \`--output-base\` dạng cục bộ (\`data/raw\`, \`data/processed\`, \`data/output\`) hoặc \`hdfs://namenode:9000/steam/...\`.
+
+### 8.4. Mở Dashboard
+\`\`\`powershell
+streamlit run src/dashboard/app.py
+\`\`\`
+Kiểm thử tự động: \`python tests/smoke_test.py --db data/serving/steam_serving.db --docs-dir docs\`.
+
+## 9. Kết quả thực nghiệm đã kiểm chứng (toàn bộ dữ liệu Kaggle thật)
+
+Chi tiết đầy đủ: [\`docs/GhiChu_BaoCao_GiaiDoan2.md\`](docs/GhiChu_BaoCao_GiaiDoan2.md) · số liệu gốc: \`docs/metrics_*.json\` · biểu đồ: [\`docs/figures/\`](docs/figures/).
+
+| Hạng mục | Kết quả |
+|---|---|
+| Dữ liệu thô | 4 tệp, 2.135 MB; recommendations 41.154.794 dòng, 13.781.059 user, 37.610 game |
+| Sau làm sạch | 40.978.444 review (99,57%), 13.760.373 user, 37.528 game có review |
+| Parquet | recommendations 1.929,5 MB CSV → 738,6 MB Parquet Snappy (nhỏ hơn 2,61×) |
+| Chất lượng tags | 1.244 game thiếu tags (50,8% review) → bổ sung 856 game từ SteamSpy, còn 0,12% review thiếu tags |
+| ALS (tập active: game ≥ 10 review, user ≥ 5 review → 22,26 triệu dòng, 1,90 triệu user) | Tốt nhất rank=20, regParam=0,1, alpha=10: RMSE(implicit) 3,066 · HitRate@10 0,1452 · Precision@10 0,0163 · Recall@10 0,0630 · NDCG@10 0,0410 (baseline Popularity: HitRate@10 0,1164 · NDCG@10 0,0322) |
+| K-Means (13,76 triệu user) | k=3 tốt nhất, Silhouette 0,5441; cụm: Người chơi giải trí 61,6% · Người đánh giá tích cực 27,3% · Game thủ khó tính 11,1% |
+| Gợi ý sinh sẵn | 748.360 dòng / 74.836 user (70.000 ALS + 4.836 Fallback_Tags) |
+| Benchmark 2 triệu dòng | Q1 point lookup: MongoDB nhanh hơn 341× · Q2 lọc tags: MongoDB nhanh hơn 13,2× · Q3 group-by: Spark nhanh hơn 5,9× · Q4 join+agg: Spark nhanh hơn 2,0× → kiến trúc lai |
+
+## 10. Mã nguồn chính
+
+| Đường dẫn | Nội dung |
+|---|---|
+| \`docker/\` | Docker Compose HDFS + Spark + MongoDB, \`upload_to_hdfs.sh\` |
+| \`src/tools/make_sample.py\` | Tạo bộ mẫu 10k dòng |
+| \`src/tools/fetch_steamspy_tags.py\`, \`src/preprocess/enrich_tags.py\` | Bổ sung tags thiếu |
+| \`src/preprocess/preprocess.py\`, \`eda.py\` | Tiền xử lý phân tán & EDA Spark SQL |
+| \`src/models/als/train_als.py\`, \`refresh_fallback.py\` | ALS, baseline, fallback, kiểm tra định tính |
+| \`src/models/kmeans/train_kmeans.py\` | K-Means, Silhouette/Elbow, đặt tên cụm |
+| \`src/dashboard/export_serving.py\`, \`app.py\` | Serving SQLite & Dashboard Streamlit |
+| \`src/benchmark/benchmark_spark_vs_mongo.py\` | Benchmark Spark/Parquet vs MongoDB |
+| \`src/report/make_figures.py\` | Biểu đồ PNG 180 DPI cho báo cáo |
+| \`tests/smoke_test.py\` | Kiểm thử serving DB + Dashboard |
