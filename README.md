@@ -1,7 +1,8 @@
 # Hệ thống Phân tích Hành vi Người chơi & Gợi ý Game trên Steam (Hadoop HDFS & Apache Spark)
 
-Đồ án môn **Dữ liệu lớn (Big Data)** — Trường Đại học Công Thương TP.HCM (**HUIT**)  
-Thời gian triển khai Giai đoạn 2: **2 tuần (14 ngày)**
+Đồ án cuối kỳ môn **Thực hành Nhập môn Big Data** — Trường Đại học Công Thương TP.HCM (**HUIT**)  
+Giảng viên hướng dẫn: **ThS. Trương Trung Tín** · Nhóm thực hiện: **Nhóm 9** (5 thành viên)  
+👉 **Hướng dẫn cài đặt & chạy chi tiết (Windows PowerShell, Docker, Dashboard, kiểm thử):** xem [`HUONG_DAN_CHAY.md`](HUONG_DAN_CHAY.md)
 
 ## 1. Thành viên nhóm (5 thành viên)
 
@@ -93,7 +94,7 @@ steam-bigdata-analytics/
 
 ---
 
-## 8. Hướng dẫn chạy nhanh (Giai đoạn 2)
+## 8. Hướng dẫn chạy nhanh (xem chi tiết tại [`HUONG_DAN_CHAY.md`](HUONG_DAN_CHAY.md))
 
 ### 8.1. Cài đặt môi trường (Windows PowerShell 5.1)
 \`\`\`powershell
